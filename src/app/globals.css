@@ -81,6 +81,69 @@
   --sidebar-accent-foreground: #f8fafc;
   --sidebar-border: #1e293b;
   --sidebar-ring: #2563eb;
+  --stage-dot: rgba(15, 23, 42, 0.16);
+  --stage-line: rgba(15, 23, 42, 0.06);
+  --stage-shadow: rgba(15, 23, 42, 0.06);
+  --field: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0b1220;
+  --foreground: #e2e8f0;
+  --card: #131c2e;
+  --card-foreground: #e2e8f0;
+  --popover: #131c2e;
+  --popover-foreground: #e2e8f0;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  --secondary-foreground: #e2e8f0;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e3a5f;
+  --accent-foreground: #dbeafe;
+  --destructive: #f87171;
+  --border: #243044;
+  --input: #334155;
+  --ring: #3b82f6;
+  --chart-1: #60a5fa;
+  --chart-2: #34d399;
+  --chart-3: #fbbf24;
+  --chart-4: #f87171;
+  --chart-5: #94a3b8;
+  --sidebar: #020617;
+  --sidebar-foreground: #e2e8f0;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: #1e293b;
+  --sidebar-ring: #3b82f6;
+  --stage-dot: rgba(226, 232, 240, 0.16);
+  --stage-line: rgba(226, 232, 240, 0.08);
+  --stage-shadow: rgba(0, 0, 0, 0.4);
+  --field: #0b1220;
+  color-scheme: dark;
+  --color-blue-50: color-mix(in oklab, #3b82f6 18%, #131c2e);
+  --color-blue-100: color-mix(in oklab, #3b82f6 28%, #131c2e);
+  --color-blue-700: #93c5fd;
+  --color-blue-800: #bfdbfe;
+  --color-emerald-50: color-mix(in oklab, #34d399 18%, #131c2e);
+  --color-emerald-100: color-mix(in oklab, #34d399 28%, #131c2e);
+  --color-emerald-200: color-mix(in oklab, #34d399 40%, #131c2e);
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-amber-50: color-mix(in oklab, #fbbf24 18%, #131c2e);
+  --color-amber-100: color-mix(in oklab, #fbbf24 28%, #131c2e);
+  --color-amber-200: color-mix(in oklab, #fbbf24 40%, #131c2e);
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-red-50: color-mix(in oklab, #f87171 18%, #131c2e);
+  --color-red-100: color-mix(in oklab, #f87171 28%, #131c2e);
+  --color-red-200: color-mix(in oklab, #f87171 40%, #131c2e);
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
 }
 
 @layer base {
@@ -93,4 +156,11 @@
   html {
     @apply font-sans;
   }
+}
+
+.soft-grid {
+  background-image:
+    linear-gradient(var(--stage-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--stage-line) 1px, transparent 1px);
+  background-size: 46px 46px;
 }

@@ -7,6 +7,7 @@ import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { CategoryForm } from "@/components/categories/category-form";
+import { IngredientForm } from "@/components/ingredients/ingredient-form";
 import { Field, FormModal } from "@/components/shared/form-modal";
 import { ImageUpload } from "@/components/shared/image-upload";
 import { IngredientMultiSelect } from "@/components/shared/ingredient-multi-select";
@@ -55,6 +56,7 @@ export function MenuItemForm({
   item?: MenuItem | null;
 }) {
   const [categoryOpen, setCategoryOpen] = useState(false);
+  const [ingredientOpen, setIngredientOpen] = useState(false);
   const categories = useAppStore((state) => state.categories);
   const ingredients = useAppStore((state) => state.ingredients);
   const createMenuItem = useAppStore((state) => state.createMenuItem);
@@ -145,7 +147,7 @@ export function MenuItemForm({
     >
       <form className="space-y-6" onSubmit={form.handleSubmit(onSubmit)}>
         <section className="space-y-3">
-          <h3 className="text-sm font-semibold text-slate-900">1. Basic information</h3>
+          <h3 className="text-sm font-semibold text-foreground">1. Basic information</h3>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="French name" error={form.formState.errors.name?.message}>
               <Input {...form.register("name")} placeholder="Burger de poulet" />
@@ -160,7 +162,7 @@ export function MenuItemForm({
         </section>
 
         <section className="space-y-3">
-          <h3 className="text-sm font-semibold text-slate-900">2. Category and pricing</h3>
+          <h3 className="text-sm font-semibold text-foreground">2. Category and pricing</h3>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Category" error={form.formState.errors.categoryId?.message}>
               <div className="flex gap-2">
@@ -212,7 +214,18 @@ export function MenuItemForm({
         </section>
 
         <section className="space-y-3">
-          <h3 className="text-sm font-semibold text-slate-900">3. Ingredients / recipe</h3>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold text-foreground">3. Ingredients / recipe</h3>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setIngredientOpen(true)}
+            >
+              <Plus />
+              Add ingredient
+            </Button>
+          </div>
           <Controller
             control={form.control}
             name="ingredients"
@@ -221,6 +234,7 @@ export function MenuItemForm({
                 ingredients={ingredients}
                 value={field.value}
                 onChange={field.onChange}
+                onAddNew={() => setIngredientOpen(true)}
               />
             )}
           />
@@ -233,7 +247,7 @@ export function MenuItemForm({
         </section>
 
         <section className="space-y-3">
-          <h3 className="text-sm font-semibold text-slate-900">4. Image and availability</h3>
+          <h3 className="text-sm font-semibold text-foreground">4. Image and availability</h3>
           <Controller
             control={form.control}
             name="image"
@@ -275,6 +289,19 @@ export function MenuItemForm({
       open={categoryOpen}
       onOpenChange={setCategoryOpen}
       onCreated={(id) => form.setValue("categoryId", id, { shouldValidate: true })}
+    />
+    <IngredientForm
+      open={ingredientOpen}
+      onOpenChange={setIngredientOpen}
+      onCreated={(id) => {
+        const current = form.getValues("ingredients");
+        if (current.some((row) => row.ingredientId === id)) return;
+        form.setValue(
+          "ingredients",
+          [...current, { ingredientId: id, quantity: 1 }],
+          { shouldValidate: true }
+        );
+      }}
     />
     </>
   );

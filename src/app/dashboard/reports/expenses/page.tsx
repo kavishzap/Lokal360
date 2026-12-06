@@ -47,33 +47,33 @@ export default function ExpenseReportPage() {
       query={query}
     >
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-lg bg-slate-50 px-4 py-3">
-          <p className="text-xs tracking-wide text-slate-500 uppercase">Bills</p>
+        <div className="rounded-lg bg-muted px-4 py-3">
+          <p className="text-xs tracking-wide text-muted-foreground uppercase">Bills</p>
           <p className="mt-1 text-xl font-semibold">{rows.length}</p>
         </div>
-        <div className="rounded-lg bg-slate-50 px-4 py-3">
-          <p className="text-xs tracking-wide text-slate-500 uppercase">Accounts used</p>
+        <div className="rounded-lg bg-muted px-4 py-3">
+          <p className="text-xs tracking-wide text-muted-foreground uppercase">Accounts used</p>
           <p className="mt-1 text-xl font-semibold">{byAccount.length}</p>
         </div>
-        <div className="rounded-lg bg-slate-50 px-4 py-3">
-          <p className="text-xs tracking-wide text-slate-500 uppercase">Total spend</p>
+        <div className="rounded-lg bg-muted px-4 py-3">
+          <p className="text-xs tracking-wide text-muted-foreground uppercase">Total spend</p>
           <p className="mt-1 text-xl font-semibold">{formatMUR(total)}</p>
         </div>
       </div>
 
       {ownerView && top && total > 0 ? (
-        <p className="mb-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+        <p className="mb-6 rounded-lg border border-border bg-muted px-4 py-3 text-sm text-muted-foreground">
           Largest cost this period is{" "}
-          <span className="font-medium text-slate-900">{top.account?.name ?? "Unassigned"}</span> at{" "}
+          <span className="font-medium text-foreground">{top.account?.name ?? "Unassigned"}</span> at{" "}
           {formatMUR(top.amount)} ({percent(top.amount, total)}% of spend).
         </p>
       ) : null}
 
-      <h2 className="mb-2 text-sm font-semibold text-slate-900">
+      <h2 className="mb-2 text-sm font-semibold text-foreground">
         {ownerView ? "Where the money went" : "By ledger account"}
       </h2>
       <table className="mb-8 w-full text-sm">
-        <thead className="text-left text-xs tracking-wide text-slate-500 uppercase">
+        <thead className="text-left text-xs tracking-wide text-muted-foreground uppercase">
           <tr>
             <th className="py-2">Account</th>
             <th className="py-2 text-right">Amount</th>
@@ -83,7 +83,7 @@ export default function ExpenseReportPage() {
         <tbody>
           {byAccount.length === 0 ? (
             <tr>
-              <td className="py-3 text-slate-500" colSpan={3}>
+              <td className="py-3 text-muted-foreground" colSpan={3}>
                 No expenses in this period. Try This year or Custom dates.
               </td>
             </tr>
@@ -107,9 +107,9 @@ export default function ExpenseReportPage() {
 
       {ownerView ? null : (
         <>
-          <h2 className="mb-2 text-sm font-semibold text-slate-900">Source bills</h2>
+          <h2 className="mb-2 text-sm font-semibold text-foreground">Source bills</h2>
           <table className="w-full text-sm">
-            <thead className="text-left text-xs tracking-wide text-slate-500 uppercase">
+            <thead className="text-left text-xs tracking-wide text-muted-foreground uppercase">
               <tr>
                 <th className="py-2">Date</th>
                 <th className="py-2">Ref</th>
@@ -121,7 +121,7 @@ export default function ExpenseReportPage() {
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td className="py-3 text-slate-500" colSpan={5}>
+                  <td className="py-3 text-muted-foreground" colSpan={5}>
                     No expense bills in this period.
                   </td>
                 </tr>

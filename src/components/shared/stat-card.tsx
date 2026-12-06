@@ -24,16 +24,16 @@ export function StatCard({
     green: "bg-emerald-50 text-emerald-700",
     amber: "bg-amber-50 text-amber-700",
     red: "bg-red-50 text-red-700",
-    slate: "bg-slate-100 text-slate-700",
+    slate: "bg-muted text-foreground",
   };
 
   return (
-    <Card className="gap-0 py-4 ring-slate-200/80">
+    <Card className="gap-0 py-4 ring-border">
       <div className="flex items-start justify-between px-4">
         <div>
-          <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">{t(title)}</p>
-          <p className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{value}</p>
-          {hint ? <p className="mt-1 text-xs text-slate-500">{t(hint)}</p> : null}
+          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{t(title)}</p>
+          <p className="mt-2 text-2xl font-semibold tracking-tight text-foreground">{value}</p>
+          {hint ? <p className="mt-1 text-xs text-muted-foreground">{t(hint)}</p> : null}
         </div>
         <div className={cn("flex size-10 items-center justify-center rounded-xl", tones[tone])}>
           <Icon className="size-5" />

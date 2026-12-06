@@ -37,7 +37,7 @@ export default function LedgerPage() {
 
       <div className="mb-4 max-w-md">
         <Select value={account?.id ?? null} onValueChange={setAccountId}>
-          <SelectTrigger className="h-9 w-full bg-white">
+          <SelectTrigger className="h-9 w-full bg-card">
             <SelectValue placeholder="Select account" />
           </SelectTrigger>
           <SelectContent>
@@ -78,9 +78,9 @@ export default function LedgerPage() {
           description={`${account.code} ${account.name} has no journal activity yet.`}
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-xl border border-border bg-card">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-left text-xs tracking-wide text-slate-500 uppercase">
+            <thead className="bg-muted text-left text-xs tracking-wide text-muted-foreground uppercase">
               <tr>
                 <th className="px-4 py-3">Date</th>
                 <th className="px-4 py-3">Journal</th>
@@ -98,7 +98,7 @@ export default function LedgerPage() {
                   <td className="px-4 py-3">
                     {entry.description}
                     {line.description ? (
-                      <p className="text-xs text-slate-500">{line.description}</p>
+                      <p className="text-xs text-muted-foreground">{line.description}</p>
                     ) : null}
                   </td>
                   <td className="px-4 py-3 text-right">

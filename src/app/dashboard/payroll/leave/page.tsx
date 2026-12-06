@@ -28,7 +28,7 @@ import type { LeaveRequest } from "@/types";
 const STATUS_CLASS = {
   pending: "bg-amber-50 text-amber-800",
   approved: "bg-emerald-50 text-emerald-700",
-  rejected: "bg-slate-100 text-slate-600",
+  rejected: "bg-muted text-muted-foreground",
 };
 
 export default function LeavePage() {
@@ -75,7 +75,7 @@ export default function LeavePage() {
           <p>
             {formatDate(request.from)} – {formatDate(request.to)}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted-foreground">
             {request.days} day{request.days === 1 ? "" : "s"}
           </p>
         </div>
@@ -161,9 +161,9 @@ export default function LeavePage() {
         <StatCard title="All requests" value={leaveRequests.length} icon={CalendarDays} />
       </div>
 
-      <div className="mb-6 overflow-x-auto rounded-xl border bg-white">
+      <div className="mb-6 overflow-x-auto rounded-xl border bg-card">
         <table className="w-full min-w-[640px] text-sm">
-          <thead className="border-b bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+          <thead className="border-b bg-muted text-left text-xs uppercase tracking-wide text-muted-foreground">
             <tr>
               <th className="px-4 py-2 font-medium">Employee</th>
               <th className="px-4 py-2 font-medium">Annual left</th>
@@ -187,7 +187,7 @@ export default function LeavePage() {
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <SearchInput value={query} onChange={setQuery} placeholder="Search leave..." className="sm:max-w-xs" />
         <Select value={type} onValueChange={setType}>
-          <SelectTrigger className="h-9 w-full bg-white sm:w-52">
+          <SelectTrigger className="h-9 w-full bg-card sm:w-52">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

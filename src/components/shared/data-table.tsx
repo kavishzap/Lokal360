@@ -43,7 +43,7 @@ export function DataTable<T>({
   }, [data, currentPage, pageSize]);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <div className="overflow-hidden rounded-xl border border-border bg-card">
       <Table>
         <TableHeader>
           <TableRow className="border-0 bg-sky-700 hover:bg-sky-700">
@@ -72,7 +72,7 @@ export function DataTable<T>({
             <TableRow className="hover:bg-transparent">
               <TableCell colSpan={columns.length} className="p-0">
                 {empty ?? (
-                  <p className="py-12 text-center text-sm text-slate-500">No records found.</p>
+                  <p className="py-12 text-center text-sm text-muted-foreground">No records found.</p>
                 )}
               </TableCell>
             </TableRow>
@@ -81,7 +81,7 @@ export function DataTable<T>({
       </Table>
       {data.length > pageSize ? (
         <div className="flex items-center justify-between border-t px-4 py-3">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted-foreground">
             Page {currentPage + 1} of {pageCount}
           </p>
           <div className="flex gap-2">

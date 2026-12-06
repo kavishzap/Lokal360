@@ -63,8 +63,8 @@ export default function EmployeesPage() {
           className="text-left"
           onClick={() => router.push(`/dashboard/payroll/employees/${employee.id}`)}
         >
-          <p className="font-medium text-slate-900">{employeeName(employee)}</p>
-          <p className="text-xs text-slate-500">
+          <p className="font-medium text-foreground">{employeeName(employee)}</p>
+          <p className="text-xs text-muted-foreground">
             {employee.employeeNumber} · {employee.nid || "No NIC"}
           </p>
         </button>
@@ -75,7 +75,7 @@ export default function EmployeesPage() {
       cell: (employee) => (
         <div>
           <p>{employee.jobTitle}</p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted-foreground">
             {JOB_TYPES.find((row) => row.value === employee.jobType)?.label} · {employee.department}
           </p>
         </div>
@@ -126,7 +126,7 @@ export default function EmployeesPage() {
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <SearchInput value={query} onChange={setQuery} placeholder="Search employees..." className="sm:max-w-xs" />
         <Select value={status} onValueChange={setStatus}>
-          <SelectTrigger className="h-9 w-full bg-white sm:w-44">
+          <SelectTrigger className="h-9 w-full bg-card sm:w-44">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

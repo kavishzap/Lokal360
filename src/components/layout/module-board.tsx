@@ -48,9 +48,9 @@ function FolderTile({
         type="button"
         aria-disabled="true"
         onClick={(event) => event.preventDefault()}
-        className={`${shape} cursor-not-allowed bg-slate-200 text-left text-slate-500`}
+        className={`${shape} cursor-not-allowed bg-muted text-left text-muted-foreground`}
       >
-        <span className="absolute -top-2 left-4 h-3 w-12 rounded-t-md bg-slate-200" />
+        <span className="absolute -top-2 left-4 h-3 w-12 rounded-t-md bg-muted" />
         <Lock className="mb-3 size-8" aria-hidden />
         <span className="text-sm font-semibold">{label}</span>
       </button>
@@ -129,11 +129,11 @@ export function ModuleBoard() {
           <section
             key={section.id}
             aria-label={t(section.label)}
-            className={`module-card flex h-full flex-col rounded-2xl bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)] ${SPAN[section.id] ?? "lg:col-span-3"}`}
+            className={`module-card flex h-full flex-col rounded-2xl bg-card p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)] ${SPAN[section.id] ?? "lg:col-span-3"}`}
           >
             <div className="mb-3 flex items-center gap-2">
-              <section.icon className="size-4 text-slate-400" />
-              <h2 className="text-base font-semibold text-slate-800">{t(section.label)}</h2>
+              <section.icon className="size-4 text-muted-foreground" />
+              <h2 className="text-base font-semibold text-foreground">{t(section.label)}</h2>
             </div>
             <div className="folder-row flex flex-1 flex-wrap content-stretch gap-3 pt-2">
               {section.children?.map((child, index) => (
@@ -150,7 +150,7 @@ export function ModuleBoard() {
         ))}
       </div>
       <div className="mt-4 flex justify-end">
-        <Link href="/dashboard/settings" className="text-sm font-medium text-slate-600 hover:text-slate-900">
+        <Link href="/dashboard/settings" className="text-sm font-medium text-muted-foreground hover:text-foreground">
           {t("Settings")}
         </Link>
       </div>

@@ -60,7 +60,7 @@ export default function IngredientsPage() {
       cell: (ingredient) => (
         <div>
           <p className="font-medium">{ingredient.name}</p>
-          <p className="max-w-sm truncate text-xs text-slate-500">
+          <p className="max-w-sm truncate text-xs text-muted-foreground">
             {ingredient.description || "—"}
           </p>
         </div>
@@ -122,7 +122,7 @@ export default function IngredientsPage() {
           className="sm:max-w-xs"
         />
         <Select value={status} onValueChange={setStatus}>
-          <SelectTrigger className="h-9 w-full bg-white sm:w-44">
+          <SelectTrigger className="h-9 w-full bg-card sm:w-44">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>

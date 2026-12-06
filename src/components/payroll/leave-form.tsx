@@ -128,9 +128,9 @@ export function LeaveForm({
             )}
           />
         </Field>
-        {hint ? <p className="text-xs text-slate-500">{hint}</p> : null}
+        {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
         {remaining != null ? (
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-muted-foreground">
             Remaining this year: {remaining} day{remaining === 1 ? "" : "s"}
             {remaining < 0 ? " (over entitlement — still recorded)" : ""}
           </p>

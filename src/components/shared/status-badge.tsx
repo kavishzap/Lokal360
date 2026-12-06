@@ -15,7 +15,7 @@ export function StatusBadge({
       variant="outline"
       className={cn(
         "border-transparent font-medium",
-        active ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
+        active ? "bg-emerald-50 text-emerald-700" : "bg-muted text-muted-foreground"
       )}
     >
       <span

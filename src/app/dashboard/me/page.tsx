@@ -33,7 +33,7 @@ export default function MyPayPage() {
   const [reason, setReason] = useState("");
 
   if (!employee) {
-    return <p className="text-sm text-slate-600">{t("This sign-in is not linked to an employee.")}</p>;
+    return <p className="text-sm text-muted-foreground">{t("This sign-in is not linked to an employee.")}</p>;
   }
 
   const slips = payslips
@@ -54,37 +54,37 @@ export default function MyPayPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
           {t("Hello")}, {employee.firstName}
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-muted-foreground">
           {employee.jobTitle} · {employee.employeeNumber}
         </p>
       </div>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <h2 className="text-sm font-semibold text-slate-900">{t("Latest payslip")}</h2>
+      <section className="rounded-xl border border-border bg-card p-5">
+        <h2 className="text-sm font-semibold text-foreground">{t("Latest payslip")}</h2>
         {latest ? (
           <div className="mt-3 space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-slate-500">{latest.period}</span>
+              <span className="text-muted-foreground">{latest.period}</span>
               <span className="font-semibold">{formatMUR(latest.net)}</span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-muted-foreground">
               <span>{t("Gross")}</span>
               <span>{formatMUR(latest.gross)}</span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-muted-foreground">
               <span>{t("PAYE")}</span>
               <span>{formatMUR(latest.paye)}</span>
             </div>
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-muted-foreground">
               <span>CSG + NSF</span>
               <span>{formatMUR(latest.csgEmployee + latest.nsfEmployee)}</span>
             </div>
           </div>
         ) : (
-          <p className="mt-2 text-sm text-slate-500">{t("No payslip has been issued yet.")}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{t("No payslip has been issued yet.")}</p>
         )}
         {slips.length > 1 ? (
           <ul className="mt-4 divide-y text-sm">
@@ -98,17 +98,17 @@ export default function MyPayPage() {
         ) : null}
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <h2 className="text-sm font-semibold text-slate-900">{t("Leave")}</h2>
+      <section className="rounded-xl border border-border bg-card p-5">
+        <h2 className="text-sm font-semibold text-foreground">{t("Leave")}</h2>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {LEAVE_TYPES.filter((item) => item.value !== "unpaid").map((item) => {
             const allowed = leaveEntitlement(employee, item.value, policy);
             const used = leaveTaken(employee.id, item.value, leaveRequests);
             if (allowed <= 0 && used <= 0) return null;
             return (
-              <div key={item.value} className="rounded-lg bg-slate-50 px-3 py-2 text-sm">
+              <div key={item.value} className="rounded-lg bg-muted px-3 py-2 text-sm">
                 <p className="font-medium">{t(item.label)}</p>
-                <p className="text-slate-500">
+                <p className="text-muted-foreground">
                   {used} / {allowed} {t("days")}
                 </p>
               </div>
@@ -117,7 +117,7 @@ export default function MyPayPage() {
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <Select value={type} onValueChange={(value) => setType(value as LeaveType)}>
-            <SelectTrigger className="h-9 w-full bg-white">
+            <SelectTrigger className="h-9 w-full bg-card">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -142,7 +142,7 @@ export default function MyPayPage() {
                 <span>
                   {t(LEAVE_TYPES.find((item) => item.value === request.type)?.label ?? request.type)} · {formatDate(request.from)}
                 </span>
-                <span className="text-slate-500">{t(request.status)}</span>
+                <span className="text-muted-foreground">{t(request.status)}</span>
               </li>
             ))}
           </ul>

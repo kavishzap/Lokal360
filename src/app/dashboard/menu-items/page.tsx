@@ -69,7 +69,7 @@ export default function MenuItemsPage() {
       header: "Item",
       cell: (item) => (
         <div className="flex items-center gap-3">
-          <div className="size-12 overflow-hidden rounded-lg bg-slate-100">
+          <div className="size-12 overflow-hidden rounded-lg bg-muted">
             {item.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={item.image} alt={item.name} className="size-full object-cover" />
@@ -78,9 +78,9 @@ export default function MenuItemsPage() {
           <div>
             <p className="font-medium">{item.name}</p>
             {item.nameEn && item.nameEn !== item.name ? (
-              <p className="text-xs text-slate-500">{item.nameEn}</p>
+              <p className="text-xs text-muted-foreground">{item.nameEn}</p>
             ) : null}
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-muted-foreground">
               {categories.find((category) => category.id === item.categoryId)?.name}
             </p>
           </div>
@@ -140,7 +140,7 @@ export default function MenuItemsPage() {
         <Button variant="outline" className="h-9 px-3" onClick={() => setCategoryOpen(true)}>
           {t("Add category")}
         </Button>
-        <div className="flex rounded-lg border bg-white p-0.5">
+        <div className="flex rounded-lg border bg-card p-0.5">
           <Button
             variant={view === "grid" ? "secondary" : "ghost"}
             size="icon-sm"
@@ -161,7 +161,7 @@ export default function MenuItemsPage() {
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
         <SearchInput value={query} onChange={setQuery} placeholder="Search menu items..." />
         <Select value={categoryId} onValueChange={setCategoryId}>
-          <SelectTrigger className="h-9 w-full bg-white">
+          <SelectTrigger className="h-9 w-full bg-card">
             <SelectValue placeholder="Category" />
           </SelectTrigger>
           <SelectContent>
@@ -174,7 +174,7 @@ export default function MenuItemsPage() {
           </SelectContent>
         </Select>
         <Select value={availability} onValueChange={setAvailability}>
-          <SelectTrigger className="h-9 w-full bg-white">
+          <SelectTrigger className="h-9 w-full bg-card">
             <SelectValue placeholder="Availability" />
           </SelectTrigger>
           <SelectContent>

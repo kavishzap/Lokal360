@@ -6,7 +6,7 @@ import type { OrderStatus } from "@/types";
 const TONES: Record<OrderStatus, { className: string; dot: string }> = {
   open: { className: "bg-blue-50 text-blue-700", dot: "bg-blue-500" },
   preparing: { className: "bg-amber-50 text-amber-700", dot: "bg-amber-500" },
-  served: { className: "bg-slate-100 text-slate-700", dot: "bg-slate-500" },
+  served: { className: "bg-muted text-foreground", dot: "bg-muted0" },
   completed: { className: "bg-emerald-50 text-emerald-700", dot: "bg-emerald-500" },
   cancelled: { className: "bg-red-50 text-red-700", dot: "bg-red-500" },
 };

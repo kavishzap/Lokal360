@@ -58,7 +58,7 @@ export default function ZonesPage() {
   const columns: DataTableColumn<Zone>[] = [
     {
       header: "Zone",
-      cell: (zone) => <span className="font-medium text-slate-900">{zone.name}</span>,
+      cell: (zone) => <span className="font-medium text-foreground">{zone.name}</span>,
     },
     {
       header: "Tables",
@@ -129,7 +129,7 @@ export default function ZonesPage() {
           className="sm:max-w-xs"
         />
         <Select value={status} onValueChange={setStatus}>
-          <SelectTrigger className="h-9 w-full bg-white sm:w-44">
+          <SelectTrigger className="h-9 w-full bg-card sm:w-44">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>
@@ -184,13 +184,13 @@ export default function ZonesPage() {
         description="Tables currently assigned to this zone."
       >
         {viewingTables.length === 0 ? (
-          <p className="text-sm text-slate-500">No tables are assigned to this zone yet.</p>
+          <p className="text-sm text-muted-foreground">No tables are assigned to this zone yet.</p>
         ) : (
           <div className="space-y-2">
             {viewingTables.map((table) => (
               <div key={table.id} className="flex items-center justify-between rounded-lg border px-3 py-2 text-sm">
                 <span className="font-medium">{table.name}</span>
-                <span className="text-slate-500">{table.capacity} seats</span>
+                <span className="text-muted-foreground">{table.capacity} seats</span>
               </div>
             ))}
           </div>

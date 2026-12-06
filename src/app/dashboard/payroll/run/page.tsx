@@ -31,7 +31,7 @@ function download(filename: string, text: string) {
 }
 
 function done(ok: boolean) {
-  return ok ? "bg-emerald-50 text-emerald-800" : "bg-slate-100 text-slate-500";
+  return ok ? "bg-emerald-50 text-emerald-800" : "bg-muted text-muted-foreground";
 }
 
 export default function PayAndFilePage() {
@@ -166,7 +166,7 @@ export default function PayAndFilePage() {
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
         <Input type="month" value={period} onChange={(event) => setPeriod(event.target.value)} className="h-9 sm:w-48" />
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-muted-foreground">
           {t("Income year")} {incomeYearLabel(period)} · {t("TAN")} {company.tan || "—"}
         </p>
       </div>
@@ -187,8 +187,8 @@ export default function PayAndFilePage() {
       </div>
 
       {slips.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <p className="text-sm text-slate-600">
+        <div className="rounded-xl border border-border bg-card p-5">
+          <p className="text-sm text-muted-foreground">
             {t("No slips for this month yet. Calculating uses attendance, leave and the cumulative PAYE table.")}
           </p>
           <Button className="mt-4" onClick={() => act(generatePayslips(period))}>
@@ -197,9 +197,9 @@ export default function PayAndFilePage() {
         </div>
       ) : (
         <div className="space-y-6">
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-border bg-card">
             <table className="w-full text-sm">
-              <thead className="text-left text-xs tracking-wide text-slate-500 uppercase">
+              <thead className="text-left text-xs tracking-wide text-muted-foreground uppercase">
                 <tr>
                   <th className="px-4 py-3">{t("Employee")}</th>
                   <th className="px-4 py-3">{t("Bank")}</th>
@@ -210,14 +210,14 @@ export default function PayAndFilePage() {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.slip.id} className="border-t border-slate-100">
+                  <tr key={row.slip.id} className="border-t border-border">
                     <td className="px-4 py-3">
                       <p className="font-medium">
                         {row.employee ? employeeName(row.employee) : t("Unknown")}
                       </p>
-                      <p className="text-xs text-slate-500">{row.employee?.nid || t("NID missing")}</p>
+                      <p className="text-xs text-muted-foreground">{row.employee?.nid || t("NID missing")}</p>
                     </td>
-                    <td className="px-4 py-3 text-slate-600">
+                    <td className="px-4 py-3 text-muted-foreground">
                       {row.employee?.bankName || "—"}
                       <span className="block text-xs">{row.employee?.bankAccount || t("Account missing")}</span>
                     </td>
@@ -229,7 +229,7 @@ export default function PayAndFilePage() {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted-foreground">
             {t(
               "PAYE follows the MRA cumulative method from July. A month with no slip is taken at basic salary. Months at or under Rs 38,462 have no PAYE. Employer cost this month is"
             )}{" "}
@@ -237,9 +237,9 @@ export default function PayAndFilePage() {
             {formatMUR(totals.nsfPayable)} · {t("HRDC")} {formatMUR(totals.hrdc)} · {t("PRGF")} {formatMUR(totals.prgf)}.
           </p>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-semibold text-slate-900">{t("1. Books")}</h2>
-            <p className="mt-1 text-sm text-slate-600">
+          <section className="rounded-xl border border-border bg-card p-5">
+            <h2 className="text-sm font-semibold text-foreground">{t("1. Books")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
               {t("Posts wages, employer contributions and the amounts you owe the staff and the MRA.")}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -263,9 +263,9 @@ export default function PayAndFilePage() {
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-semibold text-slate-900">{t("2. Pay salaries")}</h2>
-            <p className="mt-1 text-sm text-slate-600">
+          <section className="rounded-xl border border-border bg-card p-5">
+            <h2 className="text-sm font-semibold text-foreground">{t("2. Pay salaries")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
               {t("Downloads a bank file and records the payment against the bank account. The bank balance above is what the books hold now.")}
             </p>
             {missingBank.length ? (
@@ -298,9 +298,9 @@ export default function PayAndFilePage() {
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-semibold text-slate-900">{t("3. MRA return")}</h2>
-            <p className="mt-1 text-sm text-slate-600">
+          <section className="rounded-xl border border-border bg-card p-5">
+            <h2 className="text-sm font-semibold text-foreground">{t("3. MRA return")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
               {t("The file is the monthly pack for MRA e-services: NID, emoluments, PAYE, CSG, NSF, HRDC and PRGF. Nothing is sent to the MRA from this browser.")}
             </p>
             {missingNid.length ? (
@@ -332,15 +332,15 @@ export default function PayAndFilePage() {
               )}
             </div>
             {run?.filedOn ? (
-              <p className="mt-3 text-sm text-slate-600">
+              <p className="mt-3 text-sm text-muted-foreground">
                 {t("Filed")} {run.filedOn} · {run.filingReference}
               </p>
             ) : null}
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="text-sm font-semibold text-slate-900">{t("4. Remit to the MRA")}</h2>
-            <p className="mt-1 text-sm text-slate-600">
+          <section className="rounded-xl border border-border bg-card p-5">
+            <h2 className="text-sm font-semibold text-foreground">{t("4. Remit to the MRA")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
               {t("Pays the PAYE, CSG, NSF, HRDC and PRGF liabilities from the bank. Do this after the return is filed.")}
             </p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">

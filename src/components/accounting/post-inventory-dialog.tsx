@@ -73,7 +73,7 @@ function PostInventoryDialogInner({
     >
       {purchase && line ? (
         <div className="space-y-4">
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-muted-foreground">
             {line.quantity} × {line.description} for {formatMUR(lineAmount(line))} from{" "}
             {purchase.number}.
           </p>

@@ -373,7 +373,7 @@ test("keeps staff off the books and the administrator off the staff page", async
   await login(page);
   await page.goto("/dashboard/me");
   await expect(page).toHaveURL(/\/dashboard$/);
-  await expect(page.getByRole("heading", { name: "Hello, Alex" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Operations" })).toBeVisible();
 });
 
 test("switches the books into Mauritian Kreol", async ({ page }) => {
@@ -411,7 +411,6 @@ test("finds a tracked ingredient in inventory", async ({ page }) => {
 
 test("shows the module cards on the owner dashboard", async ({ page }) => {
   await login(page);
-  await expect(page.getByRole("heading", { name: "Hello, Alex" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Operations" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Accounting" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Payroll" })).toBeVisible();

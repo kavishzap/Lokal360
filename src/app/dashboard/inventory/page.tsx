@@ -163,7 +163,7 @@ export default function InventoryPage() {
           className="sm:max-w-xs"
         />
         <Select value={status} onValueChange={setStatus}>
-          <SelectTrigger className="h-9 w-full bg-white sm:w-48">
+          <SelectTrigger className="h-9 w-full bg-card sm:w-48">
             <SelectValue placeholder="Stock status" />
           </SelectTrigger>
           <SelectContent>
@@ -215,10 +215,10 @@ export default function InventoryPage() {
       >
         <div className="max-h-[60vh] overflow-auto">
           {historyRows.length === 0 ? (
-            <p className="text-sm text-slate-500">No stock movements recorded yet.</p>
+            <p className="text-sm text-muted-foreground">No stock movements recorded yet.</p>
           ) : (
             <table className="w-full text-sm">
-              <thead className="text-left text-xs tracking-wide text-slate-500 uppercase">
+              <thead className="text-left text-xs tracking-wide text-muted-foreground uppercase">
                 <tr>
                   <th className="pb-2">Ingredient</th>
                   <th className="pb-2">Type</th>
@@ -240,7 +240,7 @@ export default function InventoryPage() {
                       <td className="py-2">
                         {tx.previousStock} → {tx.newStock}
                       </td>
-                      <td className="py-2 text-slate-500">{tx.reason}</td>
+                      <td className="py-2 text-muted-foreground">{tx.reason}</td>
                       <td className="py-2">{formatDateTime(tx.createdAt)}</td>
                     </tr>
                   );

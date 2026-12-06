@@ -24,7 +24,7 @@ export default function ErrorPage({
       title="Something went wrong"
       description="This page could not be opened. Your books are unchanged."
     >
-      {reference ? <p className="w-full text-xs text-slate-400">Reference {reference}</p> : null}
+      {reference ? <p className="w-full text-xs text-muted-foreground">Reference {reference}</p> : null}
       <Button onClick={() => retry()}>Try again</Button>
       <Button nativeButton={false} variant="outline" render={<Link href="/dashboard" />}>
         Back to the office

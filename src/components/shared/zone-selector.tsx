@@ -29,7 +29,7 @@ export function ZoneSelector({
       value={value}
       onValueChange={(next) => onChange(next)}
     >
-      <SelectTrigger className={className ?? "h-9 w-full min-w-40 bg-white"}>
+      <SelectTrigger className={className ?? "h-9 w-full min-w-40 bg-card"}>
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={false}>

@@ -56,7 +56,7 @@ export function Field({
   const { t } = useTranslate();
   return (
     <div className="space-y-1.5">
-      <label className="text-sm font-medium text-slate-700">{t(label)}</label>
+      <label className="text-sm font-medium text-foreground">{t(label)}</label>
       {children}
       {error ? <p className="text-xs text-red-600">{error}</p> : null}
     </div>

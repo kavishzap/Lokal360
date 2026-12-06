@@ -27,8 +27,8 @@ import type { Payslip } from "@/types";
 function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className="flex items-center justify-between gap-4 text-sm">
-      <span className="text-slate-500">{label}</span>
-      <span className={strong ? "font-semibold text-slate-900" : "font-medium"}>{value}</span>
+      <span className="text-muted-foreground">{label}</span>
+      <span className={strong ? "font-semibold text-foreground" : "font-medium"}>{value}</span>
     </div>
   );
 }
@@ -70,7 +70,7 @@ export default function PayslipsPage() {
       cell: (slip) => (
         <div>
           <p className="font-medium">{slip.number}</p>
-          <p className="text-xs text-slate-500">{slip.period}</p>
+          <p className="text-xs text-muted-foreground">{slip.period}</p>
         </div>
       ),
     },
@@ -127,7 +127,7 @@ export default function PayslipsPage() {
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <Input type="month" value={period} onChange={(event) => setPeriod(event.target.value)} className="h-9 sm:w-48" />
         <Select value={employeeId} onValueChange={setEmployeeId}>
-          <SelectTrigger className="h-9 w-full bg-white sm:w-64">
+          <SelectTrigger className="h-9 w-full bg-card sm:w-64">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -172,20 +172,20 @@ export default function PayslipsPage() {
             <Row label="Unpaid deduction" value={formatMUR(-viewing.unpaidDeduction)} />
             <Row label="Gross" value={formatMUR(viewing.gross)} strong />
             <div className="border-t pt-3">
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">Employee deductions</p>
+              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Employee deductions</p>
               <Row label="CSG" value={formatMUR(viewing.csgEmployee)} />
               <Row label="NSF" value={formatMUR(viewing.nsfEmployee)} />
               <Row label="PAYE" value={formatMUR(viewing.paye)} />
             </div>
             <Row label="Net pay" value={formatMUR(viewing.net)} strong />
             <div className="border-t pt-3">
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">Employer contributions</p>
+              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Employer contributions</p>
               <Row label="CSG" value={formatMUR(viewing.csgEmployer)} />
               <Row label="NSF" value={formatMUR(viewing.nsfEmployer)} />
               <Row label="HRDC levy" value={formatMUR(viewing.hrdcLevy)} />
               <Row label="PRGF" value={formatMUR(viewing.prgf)} />
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-muted-foreground">
               Present {viewing.daysPresent} · leave {viewing.daysLeave} · unpaid {viewing.daysUnpaid} · OT{" "}
               {viewing.overtimeHours}h · issued {formatDate(viewing.createdAt)}
             </p>

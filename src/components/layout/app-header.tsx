@@ -12,6 +12,8 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { LanguageSwitch } from "@/components/layout/language-switch";
+import { OfficeTabs } from "@/components/layout/office-tabs";
+import { ThemeSwitch } from "@/components/layout/theme-switch";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -27,11 +29,13 @@ import { useTranslate } from "@/i18n/use-translate";
 import { companyInitials } from "@/lib/company";
 import { APP_NAME } from "@/lib/constants";
 import { pageMeta } from "@/lib/nav";
+import { cn } from "@/lib/utils";
 import { useAppStore } from "@/store/app-store";
 import { useAuthStore } from "@/store/auth-store";
+import { useTabStore } from "@/store/tab-store";
 
 export const officeBarClass =
-  "sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.06)] backdrop-blur-md";
+  "sticky top-0 z-30 border-b border-border bg-background/95 shadow-[0_8px_24px_rgba(15,23,42,0.06)] backdrop-blur-md";
 
 export function AppHeader() {
   const pathname = usePathname();
@@ -42,13 +46,14 @@ export function AppHeader() {
   const { t } = useTranslate();
   const meta = pageMeta(pathname);
   const brand = company?.name?.trim() || APP_NAME;
+  const staff = session?.role === "Staff";
 
   return (
-    <header className={officeBarClass}>
+    <header className={cn(officeBarClass, !staff && "border-b-0")}>
       <div className="flex h-14 items-center justify-between gap-4 px-4 lg:px-6">
         <div className="flex min-w-0 items-center gap-4">
           {session?.role === "Staff" ? (
-            <span className="truncate text-sm font-semibold text-slate-900">{t(meta.title)}</span>
+            <span className="truncate text-sm font-semibold text-foreground">{t(meta.title)}</span>
           ) : (
             <Link href="/dashboard" className="flex shrink-0 items-center gap-2.5">
               <span className="flex size-9 items-center justify-center overflow-hidden rounded-xl bg-blue-600 text-[11px] font-semibold text-white">
@@ -59,7 +64,7 @@ export function AppHeader() {
                   companyInitials(brand)
                 )}
               </span>
-              <span className="hidden text-sm font-semibold text-slate-900 sm:block">{brand}</span>
+              <span className="hidden text-sm font-semibold text-foreground sm:block">{brand}</span>
             </Link>
           )}
           {meta.crumbs.length > 1 ? (
@@ -73,7 +78,7 @@ export function AppHeader() {
                           {t(crumb.label)}
                         </BreadcrumbLink>
                       ) : (
-                        <BreadcrumbPage className="truncate font-medium text-slate-700">
+                        <BreadcrumbPage className="truncate font-medium text-foreground">
                           {t(crumb.label)}
                         </BreadcrumbPage>
                       )}
@@ -87,6 +92,7 @@ export function AppHeader() {
         </div>
 
         <div className="flex items-center gap-2">
+          <ThemeSwitch />
           <LanguageSwitch />
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -101,8 +107,8 @@ export function AppHeader() {
                     </AvatarFallback>
                   </Avatar>
                   <span className="hidden text-left md:block">
-                    <span className="block text-sm font-medium text-slate-900">{session?.name}</span>
-                    <span className="block text-xs text-slate-500">{session?.role ? t(session.role) : ""}</span>
+                    <span className="block text-sm font-medium text-foreground">{session?.name}</span>
+                    <span className="block text-xs text-muted-foreground">{session?.role ? t(session.role) : ""}</span>
                   </span>
                 </Button>
               }
@@ -124,6 +130,7 @@ export function AppHeader() {
                 <DropdownMenuItem
                   variant="destructive"
                   onClick={() => {
+                    useTabStore.getState().clear();
                     logout();
                     router.push("/login");
                   }}
@@ -135,6 +142,7 @@ export function AppHeader() {
           </DropdownMenu>
         </div>
       </div>
+      {staff ? null : <OfficeTabs />}
     </header>
   );
 }

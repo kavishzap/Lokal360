@@ -105,7 +105,7 @@ export default function TablesPage() {
           setOpen(true);
         }}
       >
-        <div className="flex rounded-lg border bg-white p-0.5">
+        <div className="flex rounded-lg border bg-card p-0.5">
           <Button
             variant={view === "grid" ? "secondary" : "ghost"}
             size="icon-sm"
@@ -126,7 +126,7 @@ export default function TablesPage() {
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
         <SearchInput value={query} onChange={setQuery} placeholder="Search tables..." />
         <Select value={zoneId} onValueChange={setZoneId}>
-          <SelectTrigger className="h-9 w-full bg-white">
+          <SelectTrigger className="h-9 w-full bg-card">
             <SelectValue placeholder="Zone" />
           </SelectTrigger>
           <SelectContent>
@@ -139,7 +139,7 @@ export default function TablesPage() {
           </SelectContent>
         </Select>
         <Select value={status} onValueChange={setStatus}>
-          <SelectTrigger className="h-9 w-full bg-white">
+          <SelectTrigger className="h-9 w-full bg-card">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>
@@ -168,8 +168,8 @@ export default function TablesPage() {
           {grouped.map(({ zone, tables: zoneTables }) => (
             <section key={zone.id}>
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="font-semibold text-slate-900">{zone.name}</h2>
-                <span className="text-sm text-slate-500">{zoneTables.length} tables</span>
+                <h2 className="font-semibold text-foreground">{zone.name}</h2>
+                <span className="text-sm text-muted-foreground">{zoneTables.length} tables</span>
               </div>
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {zoneTables.map((table) => (

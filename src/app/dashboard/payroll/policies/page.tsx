@@ -270,7 +270,7 @@ export default function PayrollPoliciesPage() {
               <li key={holiday.id} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
                 <span>
                   <span className="font-medium">{formatDate(holiday.date)}</span>
-                  <span className="text-slate-500"> · {holiday.name}</span>
+                  <span className="text-muted-foreground"> · {holiday.name}</span>
                 </span>
                 <Button
                   variant="ghost"

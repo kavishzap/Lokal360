@@ -147,7 +147,7 @@ export default function ChartOfAccountsPage() {
           className="sm:max-w-xs"
         />
         <Select value={type} onValueChange={setType}>
-          <SelectTrigger className="h-9 w-full bg-white sm:w-48">
+          <SelectTrigger className="h-9 w-full bg-card sm:w-48">
             <SelectValue placeholder="Type" />
           </SelectTrigger>
           <SelectContent>

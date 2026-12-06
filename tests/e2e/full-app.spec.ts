@@ -24,7 +24,6 @@ async function expectPage(page: Page, link: string, href: string, heading: strin
 
 test("shows the module cards on the dashboard", async ({ page }) => {
   await login(page);
-  await expect(page.getByRole("heading", { name: "Hello, Alex" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Operations" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Accounting" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Payroll" })).toBeVisible();
@@ -80,7 +79,7 @@ test("keeps AI Analytics locked", async ({ page }) => {
 
   await page.goto("/dashboard/ai-analytics");
   await expect(page).toHaveURL(/\/dashboard$/);
-  await expect(page.getByRole("heading", { name: "Hello, Alex" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Operations" })).toBeVisible();
 });
 
 test("shows names, not ids, in edit dropdowns", async ({ page }) => {

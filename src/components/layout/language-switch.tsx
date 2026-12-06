@@ -25,7 +25,7 @@ export function LanguageSwitch({ tone = "light" }: { tone?: "light" | "dark" }) 
       aria-label={t("Language")}
       className={cn(
         "flex rounded-lg border p-0.5",
-        tone === "dark" ? "border-white/15 bg-white/5" : "border-slate-200 bg-slate-50"
+        tone === "dark" ? "border-white/15 bg-white/5" : "border-border bg-muted"
       )}
     >
       {LOCALES.map((code) => {
@@ -42,10 +42,10 @@ export function LanguageSwitch({ tone = "light" }: { tone?: "light" | "dark" }) 
               selected
                 ? tone === "dark"
                   ? "bg-white text-slate-900"
-                  : "bg-white text-slate-900 shadow-sm"
+                  : "bg-background text-foreground shadow-sm"
                 : tone === "dark"
                   ? "text-slate-300 hover:text-white"
-                  : "text-slate-500 hover:text-slate-900"
+                  : "text-muted-foreground hover:text-foreground"
             )}
           >
             {SHORT[code]}

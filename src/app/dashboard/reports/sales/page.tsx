@@ -58,37 +58,37 @@ export default function SalesReportPage() {
       query={query}
     >
       <div className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-lg bg-slate-50 px-4 py-3">
-          <p className="text-xs tracking-wide text-slate-500 uppercase">Tickets</p>
+        <div className="rounded-lg bg-muted px-4 py-3">
+          <p className="text-xs tracking-wide text-muted-foreground uppercase">Tickets</p>
           <p className="mt-1 text-xl font-semibold">{covers}</p>
         </div>
-        <div className="rounded-lg bg-slate-50 px-4 py-3">
-          <p className="text-xs tracking-wide text-slate-500 uppercase">Items sold</p>
+        <div className="rounded-lg bg-muted px-4 py-3">
+          <p className="text-xs tracking-wide text-muted-foreground uppercase">Items sold</p>
           <p className="mt-1 text-xl font-semibold">{itemsSold}</p>
         </div>
-        <div className="rounded-lg bg-slate-50 px-4 py-3">
-          <p className="text-xs tracking-wide text-slate-500 uppercase">Sales</p>
+        <div className="rounded-lg bg-muted px-4 py-3">
+          <p className="text-xs tracking-wide text-muted-foreground uppercase">Sales</p>
           <p className="mt-1 text-xl font-semibold">{formatMUR(total)}</p>
         </div>
-        <div className="rounded-lg bg-slate-50 px-4 py-3">
-          <p className="text-xs tracking-wide text-slate-500 uppercase">Average ticket</p>
+        <div className="rounded-lg bg-muted px-4 py-3">
+          <p className="text-xs tracking-wide text-muted-foreground uppercase">Average ticket</p>
           <p className="mt-1 text-xl font-semibold">{formatMUR(average)}</p>
         </div>
       </div>
 
       {ownerView && top && total > 0 ? (
-        <p className="mb-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+        <p className="mb-6 rounded-lg border border-border bg-muted px-4 py-3 text-sm text-muted-foreground">
           Best seller category is{" "}
-          <span className="font-medium text-slate-900">{top.category?.name ?? "Uncategorised"}</span>{" "}
+          <span className="font-medium text-foreground">{top.category?.name ?? "Uncategorised"}</span>{" "}
           at {formatMUR(top.amount)} ({percent(top.amount, total)}% of sales).
         </p>
       ) : null}
 
-      <h2 className="mb-2 text-sm font-semibold text-slate-900">
+      <h2 className="mb-2 text-sm font-semibold text-foreground">
         {ownerView ? "Sales mix" : "By menu category"}
       </h2>
       <table className="mb-8 w-full text-sm">
-        <thead className="text-left text-xs tracking-wide text-slate-500 uppercase">
+        <thead className="text-left text-xs tracking-wide text-muted-foreground uppercase">
           <tr>
             <th className="py-2">Category</th>
             <th className="py-2 text-right">Qty</th>
@@ -99,7 +99,7 @@ export default function SalesReportPage() {
         <tbody>
           {byCategory.length === 0 ? (
             <tr>
-              <td className="py-3 text-slate-500" colSpan={4}>
+              <td className="py-3 text-muted-foreground" colSpan={4}>
                 No sales in this period. Try This year — sample orders sit in September.
               </td>
             </tr>
@@ -118,9 +118,9 @@ export default function SalesReportPage() {
 
       {ownerView ? null : (
         <>
-          <h2 className="mb-2 text-sm font-semibold text-slate-900">Tickets</h2>
+          <h2 className="mb-2 text-sm font-semibold text-foreground">Tickets</h2>
           <table className="w-full text-sm">
-            <thead className="text-left text-xs tracking-wide text-slate-500 uppercase">
+            <thead className="text-left text-xs tracking-wide text-muted-foreground uppercase">
               <tr>
                 <th className="py-2">Date</th>
                 <th className="py-2">Order</th>
@@ -132,7 +132,7 @@ export default function SalesReportPage() {
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td className="py-3 text-slate-500" colSpan={5}>
+                  <td className="py-3 text-muted-foreground" colSpan={5}>
                     No orders in this period.
                   </td>
                 </tr>

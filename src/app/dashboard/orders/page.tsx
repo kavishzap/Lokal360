@@ -93,7 +93,7 @@ export default function OrdersPage() {
         order.customerName || order.customerPhone ? (
           <div>
             <p>{order.customerName || "—"}</p>
-            {order.customerPhone ? <p className="text-xs text-slate-500">{order.customerPhone}</p> : null}
+            {order.customerPhone ? <p className="text-xs text-muted-foreground">{order.customerPhone}</p> : null}
           </div>
         ) : (
           "—"
@@ -104,7 +104,7 @@ export default function OrdersPage() {
       cell: (order) => (
         <div>
           <p>{order.items.reduce((sum, item) => sum + item.quantity, 0)} items</p>
-          <p className="max-w-xs truncate text-xs text-slate-500">
+          <p className="max-w-xs truncate text-xs text-muted-foreground">
             {order.items
               .map((item) => {
                 const category = categories.find((row) => row.id === item.categoryId);
@@ -170,7 +170,7 @@ export default function OrdersPage() {
             setTableId("all");
           }}
         >
-          <SelectTrigger className="h-9 w-full bg-white">
+          <SelectTrigger className="h-9 w-full bg-card">
             <SelectValue placeholder="Zone" />
           </SelectTrigger>
           <SelectContent>
@@ -183,7 +183,7 @@ export default function OrdersPage() {
           </SelectContent>
         </Select>
         <Select value={tableId} onValueChange={setTableId}>
-          <SelectTrigger className="h-9 w-full bg-white">
+          <SelectTrigger className="h-9 w-full bg-card">
             <SelectValue placeholder="Table" />
           </SelectTrigger>
           <SelectContent>
@@ -196,7 +196,7 @@ export default function OrdersPage() {
           </SelectContent>
         </Select>
         <Select value={categoryId} onValueChange={setCategoryId}>
-          <SelectTrigger className="h-9 w-full bg-white">
+          <SelectTrigger className="h-9 w-full bg-card">
             <SelectValue placeholder="Category" />
           </SelectTrigger>
           <SelectContent>
@@ -209,7 +209,7 @@ export default function OrdersPage() {
           </SelectContent>
         </Select>
         <Select value={status} onValueChange={setStatus}>
-          <SelectTrigger className="h-9 w-full bg-white">
+          <SelectTrigger className="h-9 w-full bg-card">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>

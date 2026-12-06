@@ -60,7 +60,7 @@ export default function CashbookPage() {
 
       <div className="mb-4 max-w-md">
         <Select value={accountId} onValueChange={setAccountId}>
-          <SelectTrigger className="h-9 w-full bg-white">
+          <SelectTrigger className="h-9 w-full bg-card">
             <SelectValue placeholder="Cash account" />
           </SelectTrigger>
           <SelectContent>
@@ -92,22 +92,22 @@ export default function CashbookPage() {
             <section key={book.account.id}>
               <div className="mb-3 flex items-end justify-between">
                 <div>
-                  <h2 className="font-semibold text-slate-900">
+                  <h2 className="font-semibold text-foreground">
                     {book.account.code} {book.account.name}
                   </h2>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-muted-foreground">
                     Closing {formatMUR(book.closing)}
                   </p>
                 </div>
               </div>
               {book.rows.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">
+                <p className="rounded-xl border border-dashed border-border bg-card px-4 py-8 text-center text-sm text-muted-foreground">
                   No cash movements on this account.
                 </p>
               ) : (
-                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <div className="overflow-hidden rounded-xl border border-border bg-card">
                   <table className="w-full text-sm">
-                    <thead className="bg-slate-50 text-left text-xs tracking-wide text-slate-500 uppercase">
+                    <thead className="bg-muted text-left text-xs tracking-wide text-muted-foreground uppercase">
                       <tr>
                         <th className="px-4 py-3">Date</th>
                         <th className="px-4 py-3">Ref</th>
@@ -125,7 +125,7 @@ export default function CashbookPage() {
                           <td className="px-4 py-3">
                             {entry.description}
                             {line.description ? (
-                              <p className="text-xs text-slate-500">{line.description}</p>
+                              <p className="text-xs text-muted-foreground">{line.description}</p>
                             ) : null}
                           </td>
                           <td className="px-4 py-3 text-right">

@@ -85,16 +85,16 @@ export default function PnlReportPage() {
       query={query}
     >
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-lg bg-slate-50 px-4 py-3">
-          <p className="text-xs tracking-wide text-slate-500 uppercase">Sales</p>
+        <div className="rounded-lg bg-muted px-4 py-3">
+          <p className="text-xs tracking-wide text-muted-foreground uppercase">Sales</p>
           <p className="mt-1 text-xl font-semibold">{formatMUR(figures.sales)}</p>
         </div>
-        <div className="rounded-lg bg-slate-50 px-4 py-3">
-          <p className="text-xs tracking-wide text-slate-500 uppercase">Gross profit</p>
+        <div className="rounded-lg bg-muted px-4 py-3">
+          <p className="text-xs tracking-wide text-muted-foreground uppercase">Gross profit</p>
           <p className="mt-1 text-xl font-semibold">{formatMUR(figures.gross)}</p>
         </div>
-        <div className="rounded-lg bg-slate-50 px-4 py-3">
-          <p className="text-xs tracking-wide text-slate-500 uppercase">
+        <div className="rounded-lg bg-muted px-4 py-3">
+          <p className="text-xs tracking-wide text-muted-foreground uppercase">
             {ownerView ? "Left after costs" : "Net profit"}
           </p>
           <p className={`mt-1 text-xl font-semibold ${figures.net < 0 ? "text-red-600" : ""}`}>
@@ -104,7 +104,7 @@ export default function PnlReportPage() {
       </div>
 
       {ownerView ? (
-        <p className="mb-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+        <p className="mb-6 rounded-lg border border-border bg-muted px-4 py-3 text-sm text-muted-foreground">
           {figures.sales === 0
             ? "No sales in this period. Try This year to include the sample September tickets."
             : figures.net >= 0
@@ -112,13 +112,13 @@ export default function PnlReportPage() {
               : `The restaurant spent ${formatMUR(Math.abs(figures.net))} more than it took in. Sales were ${formatMUR(figures.sales)}.`}
         </p>
       ) : (
-        <p className="mb-6 text-xs text-slate-500">
+        <p className="mb-6 text-xs text-muted-foreground">
           Net margin {margin}%. Purchases are treated as cost of goods. Depreciation is taken from posted asset charges.
         </p>
       )}
 
       <table className="w-full text-sm">
-        <thead className="text-left text-xs tracking-wide text-slate-500 uppercase">
+        <thead className="text-left text-xs tracking-wide text-muted-foreground uppercase">
           <tr>
             <th className="py-2">{ownerView ? "Line" : "Particulars"}</th>
             <th className="py-2 text-right">Amount</th>
@@ -131,10 +131,10 @@ export default function PnlReportPage() {
               key={line.label}
               className={
                 line.tone === "total"
-                  ? "border-t-2 border-slate-900 font-semibold"
+                  ? "border-t-2 border-foreground font-semibold"
                   : line.tone === "emphasis"
                     ? "border-t font-medium"
-                    : "border-t border-slate-100"
+                    : "border-t border-border"
               }
             >
               <td className="py-3">{line.label}</td>

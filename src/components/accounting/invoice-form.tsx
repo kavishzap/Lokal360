@@ -141,7 +141,7 @@ export function InvoiceForm({ invoice }: { invoice?: Invoice | null }) {
         description="Prices are before VAT. Issuing posts the sale, the VAT, and the amount the customer owes."
       />
       <form
-        className="space-y-4 rounded-xl border border-slate-200 bg-white p-5"
+        className="space-y-4 rounded-xl border border-border bg-card p-5"
         onSubmit={(event) => {
           event.preventDefault();
           void submit(false);
@@ -213,7 +213,7 @@ export function InvoiceForm({ invoice }: { invoice?: Invoice | null }) {
           {fields.map((field, index) => {
             const line = lines[index];
             return (
-              <div key={field.id} className="grid gap-2 rounded-lg border border-slate-200 p-3 sm:grid-cols-12">
+              <div key={field.id} className="grid gap-2 rounded-lg border border-border p-3 sm:grid-cols-12">
                 <div className="sm:col-span-3">
                   <Field label="Menu item">
                     <Controller
@@ -295,7 +295,7 @@ export function InvoiceForm({ invoice }: { invoice?: Invoice | null }) {
                   </Field>
                 </div>
                 <div className="flex items-center justify-between sm:col-span-12">
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-muted-foreground">
                     {formatMUR(invoiceLineNet(line ?? emptyLine))} + {formatMUR(invoiceLineVat(line ?? emptyLine))} {t("VAT")}
                   </p>
                   <Button
@@ -323,15 +323,15 @@ export function InvoiceForm({ invoice }: { invoice?: Invoice | null }) {
           <Textarea {...form.register("notes")} rows={2} />
         </Field>
 
-        <div className="flex flex-wrap items-end justify-between gap-3 border-t border-slate-200 pt-3">
-          <div className="text-sm text-slate-600">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-t border-border pt-3">
+          <div className="text-sm text-muted-foreground">
             <p>
               {t("Net")} {formatMUR(totals.net)}
             </p>
             <p>
               {t("VAT")} {formatMUR(totals.vat)}
             </p>
-            <p className="font-semibold text-slate-900">
+            <p className="font-semibold text-foreground">
               {t("Total")} {formatMUR(totals.gross)}
             </p>
           </div>

@@ -18,7 +18,7 @@ export default function GlobalError({
 
   return (
     <html lang="en">
-      <body className="min-h-full bg-slate-50 text-slate-900 antialiased">
+      <body className="min-h-full bg-background text-foreground antialiased">
         <StatusScreen
           code="500"
           title="Something went wrong"

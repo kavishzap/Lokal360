@@ -41,15 +41,15 @@ export function ReportShell({
     <div>
       <PageHeader title={title} description={description} />
 
-      <div className="mb-6 rounded-xl border border-slate-200 bg-white p-4">
+      <div className="mb-6 rounded-xl border border-border bg-card p-4">
         <div className="grid gap-3 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
           <label className="space-y-1.5 text-sm">
-            <span className="font-medium text-slate-700">{t("Prepared for")}</span>
+            <span className="font-medium text-foreground">{t("Prepared for")}</span>
             <Select
               value={query.audience}
               onValueChange={(value) => query.setAudience(value as ReportQuery["audience"])}
             >
-              <SelectTrigger className="h-9 w-full bg-slate-50">
+              <SelectTrigger className="h-9 w-full bg-muted">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -62,12 +62,12 @@ export function ReportShell({
             </Select>
           </label>
           <label className="space-y-1.5 text-sm">
-            <span className="font-medium text-slate-700">{t("Period")}</span>
+            <span className="font-medium text-foreground">{t("Period")}</span>
             <Select
               value={query.period}
               onValueChange={(value) => query.setPeriod(value as ReportQuery["period"])}
             >
-              <SelectTrigger className="h-9 w-full bg-slate-50">
+              <SelectTrigger className="h-9 w-full bg-muted">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -93,28 +93,28 @@ export function ReportShell({
         {query.period === "custom" ? (
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <label className="space-y-1.5 text-sm">
-              <span className="font-medium text-slate-700">{t("From")}</span>
+              <span className="font-medium text-foreground">{t("From")}</span>
               <Input
                 type="date"
                 value={query.customFrom}
                 onChange={(event) => query.setCustomFrom(event.target.value)}
-                className="h-9 bg-slate-50"
+                className="h-9 bg-muted"
               />
             </label>
             <label className="space-y-1.5 text-sm">
-              <span className="font-medium text-slate-700">{t("To")}</span>
+              <span className="font-medium text-foreground">{t("To")}</span>
               <Input
                 type="date"
                 value={query.customTo}
                 onChange={(event) => query.setCustomTo(event.target.value)}
-                className="h-9 bg-slate-50"
+                className="h-9 bg-muted"
               />
             </label>
           </div>
         ) : null}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
         <div className="border-b border-sky-800 bg-sky-700 px-6 py-4 text-white">
           <p className="text-xs font-medium tracking-[0.16em] text-sky-100 uppercase">
             {company?.name?.trim() || APP_NAME}

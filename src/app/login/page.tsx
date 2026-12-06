@@ -7,6 +7,7 @@ import { useEffect, useState, type PointerEvent as ReactPointerEvent } from "rea
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { LanguageSwitch } from "@/components/layout/language-switch";
+import { ThemeSwitch } from "@/components/layout/theme-switch";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -104,8 +105,8 @@ export default function LoginPage() {
             .login-shift { transform: none; transition: none; }
           }
           .login-dots {
-            background-color: #f8fafc;
-            background-image: radial-gradient(rgba(15, 23, 42, 0.18) 1.15px, transparent 1.15px);
+            background-color: var(--background);
+            background-image: radial-gradient(var(--stage-dot) 1.15px, transparent 1.15px);
             background-size: 22px 22px;
           }
         `}</style>
@@ -136,7 +137,7 @@ export default function LoginPage() {
               )}
             </p>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted-foreground">
             {isSupabaseConfigured()
               ? t("One place to manage. Ready to connect.")
               : t("Demo authentication only. No production backend.")}
@@ -145,7 +146,7 @@ export default function LoginPage() {
       </div>
 
       <div className="login-dots flex items-center justify-center px-6 py-12">
-        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 shadow-sm">
           <img
             src="/Lokal360%20POS%20Terminal%20Logo.png"
             alt="Lokal360"
@@ -153,9 +154,12 @@ export default function LoginPage() {
           />
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="text-2xl font-semibold tracking-tight">{t("Sign in")}</h2>
-            <LanguageSwitch />
+            <div className="flex items-center gap-2">
+              <ThemeSwitch />
+              <LanguageSwitch />
+            </div>
           </div>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-muted-foreground">
             {isSupabaseConfigured()
               ? "Sign in with the owner account for this restaurant."
               : t("Use the demo administrator account to explore the prototype.")}
@@ -180,7 +184,7 @@ export default function LoginPage() {
                 />
                 <button
                   type="button"
-                  className="absolute top-1/2 right-2 -translate-y-1/2 text-slate-400"
+                  className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground"
                   onClick={() => setShowPassword((value) => !value)}
                 >
                   {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -214,11 +218,11 @@ export default function LoginPage() {
           </form>
 
           {isSupabaseConfigured() ? null : (
-            <div className="mt-6 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
-              <p className="font-medium text-slate-800">{t("Demo credentials")}</p>
+            <div className="mt-6 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
+              <p className="font-medium text-foreground">{t("Demo credentials")}</p>
               <p>Email: {DEMO_CREDENTIALS.email}</p>
               <p>Password: {DEMO_CREDENTIALS.password}</p>
-              <p className="mt-2 font-medium text-slate-800">{t("Staff")}</p>
+              <p className="mt-2 font-medium text-foreground">{t("Staff")}</p>
               <p>Email: meera.ramdoyal@b42.mu</p>
               <p>Password: {STAFF_PASSWORD}</p>
             </div>

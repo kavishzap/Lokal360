@@ -118,7 +118,7 @@ export function InvoicePreview({
               <Printer /> {t("Print")}
             </Button>
           </div>
-          <div id="invoice-sheet" className="rounded-xl border border-slate-200 bg-white p-6">
+          <div id="invoice-sheet" className="rounded-xl border border-slate-200 bg-white p-6 text-slate-900">
             <div className="flex items-start justify-between gap-6">
               <div>
                 {company.logo ? (

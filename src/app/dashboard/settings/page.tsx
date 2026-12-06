@@ -93,7 +93,7 @@ export default function SettingsPage() {
                 )}
               </div>
               <div className="flex flex-wrap gap-2">
-                <label className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-slate-200 bg-white px-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                <label className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-border bg-card px-2.5 text-sm font-medium text-foreground hover:bg-muted">
                   {t("Upload logo")}
                   <input
                     type="file"

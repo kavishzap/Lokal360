@@ -79,7 +79,7 @@ export default function AssetsPage() {
       cell: (asset) => (
         <div>
           <p className="font-medium">{asset.name}</p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted-foreground">
             {asset.number} · {assetCategoryLabel(asset.category)}
           </p>
         </div>
@@ -93,7 +93,7 @@ export default function AssetsPage() {
         asset.depreciates ? (
           <div>
             <p>{formatMUR(monthlyDepreciation(asset))} / month</p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-muted-foreground">
               {asset.usefulLifeMonths / 12} years · residual {formatMUR(asset.residualValue)}
             </p>
           </div>
@@ -182,7 +182,7 @@ export default function AssetsPage() {
           className="sm:max-w-xs"
         />
         <Select value={category} onValueChange={setCategory}>
-          <SelectTrigger className="h-9 w-full bg-white sm:w-56">
+          <SelectTrigger className="h-9 w-full bg-card sm:w-56">
             <SelectValue placeholder="Category" />
           </SelectTrigger>
           <SelectContent>

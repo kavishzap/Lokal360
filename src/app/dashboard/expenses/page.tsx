@@ -58,7 +58,7 @@ export default function ExpensesPage() {
       cell: (expense) => (
         <div>
           <p className="font-medium">{expense.number}</p>
-          <p className="text-xs text-slate-500">{expense.reference || "No reference"}</p>
+          <p className="text-xs text-muted-foreground">{expense.reference || "No reference"}</p>
         </div>
       ),
     },
@@ -112,7 +112,7 @@ export default function ExpensesPage() {
           className="sm:max-w-xs"
         />
         <Select value={payment} onValueChange={setPayment}>
-          <SelectTrigger className="h-9 w-full bg-white sm:w-48">
+          <SelectTrigger className="h-9 w-full bg-card sm:w-48">
             <SelectValue placeholder="Payment" />
           </SelectTrigger>
           <SelectContent>

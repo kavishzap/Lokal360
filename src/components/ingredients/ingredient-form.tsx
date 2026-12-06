@@ -34,10 +34,12 @@ export function IngredientForm({
   open,
   onOpenChange,
   ingredient,
+  onCreated,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   ingredient?: Ingredient | null;
+  onCreated?: (id: string) => void;
 }) {
   const units = useAppStore((state) => state.units);
   const createIngredient = useAppStore((state) => state.createIngredient);
@@ -84,6 +86,7 @@ export function IngredientForm({
       return;
     }
     toast.success(ingredient ? "Ingredient updated" : "Ingredient created");
+    if (!ingredient && result.id) onCreated?.(result.id);
     onOpenChange(false);
   };
 

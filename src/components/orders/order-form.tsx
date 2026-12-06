@@ -292,11 +292,11 @@ function OrderFormInner({
           </Field>
         </div>
 
-        <section className="space-y-3 rounded-xl border bg-slate-50 p-3">
-          <h3 className="text-sm font-semibold text-slate-900">Menu items</h3>
+        <section className="space-y-3 rounded-xl border bg-muted p-3">
+          <h3 className="text-sm font-semibold text-foreground">Menu items</h3>
           <div className="grid gap-2 sm:grid-cols-[1fr_1fr_88px_auto]">
             <Select value={categoryId} onValueChange={setCategoryId}>
-              <SelectTrigger className="h-9 w-full bg-white">
+              <SelectTrigger className="h-9 w-full bg-card">
                 <SelectValue placeholder="Category" />
               </SelectTrigger>
               <SelectContent alignItemWithTrigger={false}>
@@ -309,7 +309,7 @@ function OrderFormInner({
               </SelectContent>
             </Select>
             <Select value={menuItemId} onValueChange={setMenuItemId}>
-              <SelectTrigger className="h-9 w-full bg-white">
+              <SelectTrigger className="h-9 w-full bg-card">
                 <SelectValue placeholder="Menu item" />
               </SelectTrigger>
               <SelectContent alignItemWithTrigger={false}>
@@ -325,7 +325,7 @@ function OrderFormInner({
               min={1}
               value={quantity}
               onChange={(event) => setQuantity(Number(event.target.value))}
-              className="h-9 bg-white"
+              className="h-9 bg-card"
             />
             <Button type="button" className="h-9" onClick={addItem}>
               <Plus /> Add
@@ -335,7 +335,7 @@ function OrderFormInner({
             <p className="text-xs text-red-600">{form.formState.errors.items.message}</p>
           ) : null}
           {items.length === 0 ? (
-            <p className="text-sm text-slate-500">No items on this order yet.</p>
+            <p className="text-sm text-muted-foreground">No items on this order yet.</p>
           ) : (
             <div className="space-y-2">
               {items.map((item) => {
@@ -343,11 +343,11 @@ function OrderFormInner({
                 return (
                   <div
                     key={item.menuItemId}
-                    className="flex items-center gap-3 rounded-lg border bg-white px-3 py-2"
+                    className="flex items-center gap-3 rounded-lg border bg-card px-3 py-2"
                   >
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{item.name}</p>
-                      <p className="text-xs text-slate-500">{category?.name ?? "Uncategorised"}</p>
+                      <p className="text-xs text-muted-foreground">{category?.name ?? "Uncategorised"}</p>
                     </div>
                     <Input
                       type="number"

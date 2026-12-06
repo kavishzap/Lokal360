@@ -31,7 +31,7 @@ import { useAppStore } from "@/store/app-store";
 const STATUS_LABEL: Record<BalanceStatus, { label: string; className: string; dot: string }> = {
   balanced: { label: "Tallying", className: "bg-emerald-50 text-emerald-700", dot: "bg-emerald-500" },
   unrecorded: { label: "Not booked out", className: "bg-amber-50 text-amber-700", dot: "bg-amber-500" },
-  over_recorded: { label: "Extra stock out", className: "bg-slate-100 text-slate-700", dot: "bg-slate-500" },
+  over_recorded: { label: "Extra stock out", className: "bg-muted text-foreground", dot: "bg-muted0" },
   shortage: { label: "Cannot cover orders", className: "bg-red-50 text-red-700", dot: "bg-red-500" },
 };
 
@@ -84,7 +84,7 @@ export default function BalanceInventoryPage() {
       cell: (row) => {
         const prefix = row.variance > 0 ? "+" : "";
         return (
-          <span className={row.status === "balanced" ? "text-slate-700" : "font-medium text-slate-900"}>
+          <span className={row.status === "balanced" ? "text-foreground" : "font-medium text-foreground"}>
             {prefix}
             {formatQty(row.variance)} {unitAbbreviation(units, row.unitId)}
           </span>
@@ -129,17 +129,17 @@ export default function BalanceInventoryPage() {
         <CardHeader>
           <CardTitle>How this helps</CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-3 text-sm text-slate-600 md:grid-cols-3">
+        <CardContent className="grid gap-3 text-sm text-muted-foreground md:grid-cols-3">
           <p>
-            <span className="font-medium text-slate-900">Used by orders</span> is what recipes say
+            <span className="font-medium text-foreground">Used by orders</span> is what recipes say
             should have been consumed from non-cancelled orders.
           </p>
           <p>
-            <span className="font-medium text-slate-900">Booked out</span> is stock actually removed
+            <span className="font-medium text-foreground">Booked out</span> is stock actually removed
             or written down in Inventory. Orders do not deduct stock automatically.
           </p>
           <p>
-            <span className="font-medium text-slate-900">All good</span> means usage and stock-out
+            <span className="font-medium text-foreground">All good</span> means usage and stock-out
             match, and current stock can cover open and preparing orders.
           </p>
         </CardContent>
@@ -172,19 +172,19 @@ export default function BalanceInventoryPage() {
                 <AlertTriangle className="mt-0.5 size-5 text-amber-700" />
               )}
               <div>
-                <p className="font-semibold text-slate-900">
+                <p className="font-semibold text-foreground">
                   {report.overall === "good"
                     ? "Orders and inventory tally"
                     : report.overall === "critical"
                       ? "Open orders cannot be fully covered"
                       : "Orders and inventory are out of balance"}
                 </p>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-muted-foreground">
                   Last checked {formatDateTime(report.ranAt)}. Cancelled orders are ignored.
                 </p>
               </div>
             </div>
-            <Button variant="outline" className="h-9 bg-white" onClick={() => router.push("/dashboard/inventory")}>
+            <Button variant="outline" className="h-9 bg-card" onClick={() => router.push("/dashboard/inventory")}>
               Open inventory
             </Button>
           </div>

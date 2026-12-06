@@ -36,7 +36,7 @@ const STATUS_CLASS: Record<AttendanceRecord["status"], string> = {
   absent: "bg-red-50 text-red-700 border-red-200",
   leave: "bg-blue-50 text-blue-700 border-blue-200",
   holiday: "bg-amber-50 text-amber-800 border-amber-200",
-  off: "bg-slate-50 text-slate-500 border-slate-200",
+  off: "bg-muted text-muted-foreground border-border",
 };
 
 export default function AttendancePage() {
@@ -173,7 +173,7 @@ export default function AttendancePage() {
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <Input type="month" value={period} onChange={(event) => setPeriod(event.target.value)} className="h-9 sm:w-48" />
         <Select value={employeeId} onValueChange={setEmployeeId}>
-          <SelectTrigger className="h-9 w-full bg-white sm:w-64">
+          <SelectTrigger className="h-9 w-full bg-card sm:w-64">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -188,9 +188,9 @@ export default function AttendancePage() {
       </div>
 
       {selected ? (
-        <div className="mb-6 rounded-xl border bg-white p-4">
+        <div className="mb-6 rounded-xl border bg-card p-4">
           <p className="mb-3 text-sm font-medium">{employeeName(selected)} · {period}</p>
-          <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-slate-500">
+          <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-muted-foreground">
             {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((label) => (
               <div key={label} className="py-1 font-medium">
                 {label}
@@ -210,7 +210,7 @@ export default function AttendancePage() {
                   onClick={() => openDay(date)}
                   className={cn(
                     "flex min-h-14 flex-col rounded-md border px-1 py-1 text-left",
-                    status ? STATUS_CLASS[status] : "bg-white hover:bg-slate-50"
+                    status ? STATUS_CLASS[status] : "bg-card hover:bg-muted"
                   )}
                 >
                   <span className="text-xs font-semibold">{date.slice(-2)}</span>
@@ -229,7 +229,7 @@ export default function AttendancePage() {
           </div>
         </div>
       ) : (
-        <p className="mb-4 text-sm text-slate-500">Select one employee to mark the month on the calendar.</p>
+        <p className="mb-4 text-sm text-muted-foreground">Select one employee to mark the month on the calendar.</p>
       )}
 
       <DataTable

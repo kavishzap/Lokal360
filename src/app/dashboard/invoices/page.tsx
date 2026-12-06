@@ -43,7 +43,7 @@ const STATUS_LABEL: Record<InvoiceStatus, string> = {
 };
 
 const STATUS_CLASS: Record<InvoiceStatus, string> = {
-  draft: "bg-slate-100 text-slate-700",
+  draft: "bg-muted text-foreground",
   issued: "bg-blue-50 text-blue-700",
   partial: "bg-amber-50 text-amber-800",
   paid: "bg-emerald-50 text-emerald-700",
@@ -97,7 +97,7 @@ export default function InvoicesPage() {
       cell: (invoice) => (
         <div>
           <p className="font-medium">{invoice.number}</p>
-          <p className="text-xs text-slate-500">{formatDate(invoice.date)}</p>
+          <p className="text-xs text-muted-foreground">{formatDate(invoice.date)}</p>
         </div>
       ),
     },
@@ -106,7 +106,7 @@ export default function InvoicesPage() {
       cell: (invoice) => (
         <div>
           <p>{invoice.customerName}</p>
-          <p className="text-xs text-slate-500">{invoice.customerPhone || "—"}</p>
+          <p className="text-xs text-muted-foreground">{invoice.customerPhone || "—"}</p>
         </div>
       ),
     },
@@ -193,7 +193,7 @@ export default function InvoicesPage() {
           className="sm:max-w-xs"
         />
         <Select value={status} onValueChange={setStatus}>
-          <SelectTrigger className="h-9 w-full bg-white sm:w-48">
+          <SelectTrigger className="h-9 w-full bg-card sm:w-48">
             <SelectValue placeholder={t("All statuses")} />
           </SelectTrigger>
           <SelectContent>

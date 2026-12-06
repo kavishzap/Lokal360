@@ -14,9 +14,9 @@ export function ImageUpload({
 }) {
   return (
     <div className="space-y-2">
-      <p className="text-sm font-medium text-slate-700">{label}</p>
+      <p className="text-sm font-medium text-foreground">{label}</p>
       {value ? (
-        <div className="relative overflow-hidden rounded-xl border bg-slate-50">
+        <div className="relative overflow-hidden rounded-xl border bg-muted">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={value} alt="Preview" className="h-40 w-full object-cover" />
           <Button
@@ -30,7 +30,7 @@ export function ImageUpload({
           </Button>
         </div>
       ) : (
-        <label className="flex h-40 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 text-slate-500 transition hover:border-blue-300 hover:bg-blue-50/40">
+        <label className="flex h-40 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted text-muted-foreground transition hover:border-blue-300 hover:bg-blue-50/40">
           <ImagePlus className="mb-2 size-6" />
           <span className="text-sm font-medium">Upload image</span>
           <span className="mt-1 text-xs">Stored locally as a preview</span>

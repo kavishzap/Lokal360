@@ -93,14 +93,14 @@ export default function JournalPage() {
           {rows.map((entry) => {
             const totals = journalTotals(entry.lines);
             return (
-              <div key={entry.id} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
+              <div key={entry.id} className="overflow-hidden rounded-xl border border-border bg-card">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
                   <div>
-                    <p className="font-medium text-slate-900">
+                    <p className="font-medium text-foreground">
                       {entry.number}
-                      <span className="ml-2 font-normal text-slate-500">{formatDate(entry.date)}</span>
+                      <span className="ml-2 font-normal text-muted-foreground">{formatDate(entry.date)}</span>
                     </p>
-                    <p className="text-sm text-slate-600">{entry.description}</p>
+                    <p className="text-sm text-muted-foreground">{entry.description}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant="outline">{SOURCE_LABEL[entry.source]}</Badge>
@@ -120,11 +120,11 @@ export default function JournalPage() {
                     {entry.lines.map((line) => {
                       const account = accounts.find((row) => row.id === line.accountId);
                       return (
-                        <tr key={line.id} className="border-t border-slate-50">
+                        <tr key={line.id} className="border-t border-border">
                           <td className="px-4 py-2">
                             {account ? `${account.code} ${account.name}` : "Unknown account"}
                             {line.description ? (
-                              <span className="text-slate-500"> — {line.description}</span>
+                              <span className="text-muted-foreground"> — {line.description}</span>
                             ) : null}
                           </td>
                           <td className="px-4 py-2 text-right">
@@ -157,7 +157,7 @@ export default function JournalPage() {
         {viewing ? (
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-xs tracking-wide text-slate-500 uppercase">
+              <tr className="text-left text-xs tracking-wide text-muted-foreground uppercase">
                 <th className="py-2">Account</th>
                 <th className="py-2 text-right">Debit</th>
                 <th className="py-2 text-right">Credit</th>

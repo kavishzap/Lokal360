@@ -69,7 +69,7 @@ export default function PurchasesPage() {
       cell: (purchase) => (
         <div>
           <p className="font-medium">{purchase.number}</p>
-          <p className="text-xs text-slate-500">{purchase.invoiceNumber || "No invoice no."}</p>
+          <p className="text-xs text-muted-foreground">{purchase.invoiceNumber || "No invoice no."}</p>
         </div>
       ),
     },
@@ -130,7 +130,7 @@ export default function PurchasesPage() {
           className="sm:max-w-xs"
         />
         <Select value={payment} onValueChange={setPayment}>
-          <SelectTrigger className="h-9 w-full bg-white sm:w-48">
+          <SelectTrigger className="h-9 w-full bg-card sm:w-48">
             <SelectValue placeholder="Payment" />
           </SelectTrigger>
           <SelectContent>
@@ -158,13 +158,13 @@ export default function PurchasesPage() {
       />
 
       <div className="mt-8 space-y-4">
-        <h2 className="text-sm font-semibold text-slate-900">Lines waiting for inventory</h2>
+        <h2 className="text-sm font-semibold text-foreground">Lines waiting for inventory</h2>
         {purchases.every((purchase) => purchase.lines.every((line) => line.postedToInventory)) ? (
-          <p className="text-sm text-slate-500">Every purchased line has been posted to inventory.</p>
+          <p className="text-sm text-muted-foreground">Every purchased line has been posted to inventory.</p>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div className="overflow-hidden rounded-xl border border-border bg-card">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-left text-xs tracking-wide text-slate-500 uppercase">
+              <thead className="bg-muted text-left text-xs tracking-wide text-muted-foreground uppercase">
                 <tr>
                   <th className="px-4 py-3">Purchase</th>
                   <th className="px-4 py-3">Item</th>
@@ -182,7 +182,7 @@ export default function PurchasesPage() {
                       <tr key={line.id} className="border-t">
                         <td className="px-4 py-3">
                           {purchase.number}
-                          <p className="text-xs text-slate-500">{purchase.supplier}</p>
+                          <p className="text-xs text-muted-foreground">{purchase.supplier}</p>
                         </td>
                         <td className="px-4 py-3">{line.description}</td>
                         <td className="px-4 py-3">

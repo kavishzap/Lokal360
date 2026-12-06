@@ -198,12 +198,12 @@ function AssetFormInner({
                 {...form.register("residualValue", { valueAsNumber: true })}
               />
             </Field>
-            <p className="sm:col-span-2 text-xs text-slate-500">
+            <p className="sm:col-span-2 text-xs text-muted-foreground">
               Straight-line charge of {formatMUR(monthly)} per month until residual.
             </p>
           </div>
         ) : (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted-foreground">
             Land and similar items stay at cost. They still count in the business value.
           </p>
         )}

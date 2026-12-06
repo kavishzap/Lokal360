@@ -118,7 +118,7 @@ function JournalFormInner({
         </div>
         <div className="overflow-x-auto rounded-lg border">
           <table className="w-full min-w-[640px] text-sm">
-            <thead className="bg-slate-50 text-left text-xs tracking-wide text-slate-500 uppercase">
+            <thead className="bg-muted text-left text-xs tracking-wide text-muted-foreground uppercase">
               <tr>
                 <th className="px-3 py-2">Account</th>
                 <th className="px-3 py-2">Line note</th>
@@ -184,7 +184,7 @@ function JournalFormInner({
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t bg-slate-50 font-medium">
+              <tr className="border-t bg-muted font-medium">
                 <td className="px-3 py-2" colSpan={2}>
                   {totals.balanced ? "In balance" : "Out of balance"}
                 </td>

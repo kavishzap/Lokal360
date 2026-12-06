@@ -146,8 +146,8 @@ export function EmployeeForm({ employee }: { employee?: Employee | null }) {
         description="Personal, job and pay details used for CSG, NSF, PRGF, PAYE and leave."
       />
       <form className="space-y-6" onSubmit={form.handleSubmit(onSubmit)}>
-        <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
-          <h2 className="text-sm font-semibold text-slate-900">Personal</h2>
+        <section className="space-y-4 rounded-xl border border-border bg-card p-5">
+          <h2 className="text-sm font-semibold text-foreground">Personal</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="First name" error={form.formState.errors.firstName?.message}>
               <Input {...form.register("firstName")} />
@@ -212,8 +212,8 @@ export function EmployeeForm({ employee }: { employee?: Employee | null }) {
           </div>
         </section>
 
-        <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
-          <h2 className="text-sm font-semibold text-slate-900">Job</h2>
+        <section className="space-y-4 rounded-xl border border-border bg-card p-5">
+          <h2 className="text-sm font-semibold text-foreground">Job</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Job title" error={form.formState.errors.jobTitle?.message}>
               <Input {...form.register("jobTitle")} placeholder="Head chef" />
@@ -278,8 +278,8 @@ export function EmployeeForm({ employee }: { employee?: Employee | null }) {
           </label>
         </section>
 
-        <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
-          <h2 className="text-sm font-semibold text-slate-900">Pay</h2>
+        <section className="space-y-4 rounded-xl border border-border bg-card p-5">
+          <h2 className="text-sm font-semibold text-foreground">Pay</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Basic salary (MUR / month)" error={form.formState.errors.basicSalary?.message}>
               <Input type="number" min={0} step={0.01} {...form.register("basicSalary", { valueAsNumber: true })} />
@@ -307,7 +307,7 @@ export function EmployeeForm({ employee }: { employee?: Employee | null }) {
           </label>
           <Field label="Staff password">
             <Input type="text" autoComplete="off" {...form.register("portalPassword")} placeholder="Staff123!" />
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-muted-foreground">
               Used with the work email on the login page. Leave it blank to keep this person off the staff sign-in.
             </p>
           </Field>

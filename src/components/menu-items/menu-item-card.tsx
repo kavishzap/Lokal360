@@ -24,13 +24,13 @@ export function MenuItemCard({
 }) {
   const { t } = useTranslate();
   return (
-    <Card className="overflow-hidden py-0 ring-slate-200/80">
-      <div className="relative h-40 bg-slate-100">
+    <Card className="overflow-hidden py-0 ring-border">
+      <div className="relative h-40 bg-muted">
         {item.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
         ) : (
-          <div className="flex h-full items-center justify-center text-sm text-slate-400">
+          <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
             No image
           </div>
         )}
@@ -44,25 +44,25 @@ export function MenuItemCard({
       </div>
       <div className="space-y-3 p-4">
         <div>
-          <p className="font-semibold text-slate-900">{item.name}</p>
+          <p className="font-semibold text-foreground">{item.name}</p>
           {item.nameEn && item.nameEn !== item.name ? (
-            <p className="text-sm text-slate-500">{item.nameEn}</p>
+            <p className="text-sm text-muted-foreground">{item.nameEn}</p>
           ) : null}
-          <p className="text-sm text-slate-500">{category?.name ?? "Uncategorised"}</p>
+          <p className="text-sm text-muted-foreground">{category?.name ?? "Uncategorised"}</p>
         </div>
         <div className="grid grid-cols-2 gap-2 text-sm">
           <div>
-            <p className="text-xs text-slate-500">{t("Selling price (MUR)")}</p>
+            <p className="text-xs text-muted-foreground">{t("Selling price (MUR)")}</p>
             <p className="font-semibold text-blue-700">{formatMUR(item.price)}</p>
           </div>
           <div className="text-right">
-            <p className="text-xs text-slate-500">{t("Manufactured")}</p>
-            <p className="font-semibold text-slate-700">{formatMUR(item.manufacturedPrice ?? 0)}</p>
+            <p className="text-xs text-muted-foreground">{t("Manufactured")}</p>
+            <p className="font-semibold text-foreground">{formatMUR(item.manufacturedPrice ?? 0)}</p>
           </div>
         </div>
-        <p className="text-xs text-slate-400">{item.ingredients.length} ingredients</p>
+        <p className="text-xs text-muted-foreground">{item.ingredients.length} ingredients</p>
         <div className="flex items-center justify-between border-t pt-3">
-          <label className="flex items-center gap-2 text-xs text-slate-500">
+          <label className="flex items-center gap-2 text-xs text-muted-foreground">
             <Switch checked={item.isAvailable} onCheckedChange={onToggle} />
             Availability
           </label>
