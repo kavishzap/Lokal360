@@ -23,8 +23,8 @@
 -- After this script:
 --   1. Authentication → Providers → Email. Turn off public sign-ups.
 --   2. Authentication → Users → Add user. That first account becomes administrator.
---   3. Staff: add a user with the employee email, then set employees.user_id to that user.
---      Passwords live in Supabase Auth, not on the employee row.
+--   3. Staff sign-in uses the work email plus employees.portal_password.
+--      That password is stored on the employee so it can be shown when editing.
 
 -- ---------------------------------------------------------------------------
 -- Types
@@ -318,6 +318,7 @@ create table public.orders (
   customer_phone text not null default '',
   status public.order_status not null default 'open',
   notes text not null default '',
+  created_by uuid,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -521,6 +522,7 @@ create table public.employees (
   edf_relief_annual numeric(14,2) not null default 0 check (edf_relief_annual >= 0),
   prgf_eligible boolean not null default true,
   notes text not null default '',
+  portal_password text not null default '',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -532,6 +534,12 @@ create unique index employees_email_unique
 alter table public.profiles
   add constraint profiles_employee_id_fkey
   foreign key (employee_id) references public.employees (id) on delete set null;
+
+alter table public.orders
+  add constraint orders_created_by_fkey
+  foreign key (created_by) references public.employees (id) on delete set null;
+
+create index orders_created_by_idx on public.orders (created_by);
 
 create or replace function public.sync_employee_login()
 returns trigger

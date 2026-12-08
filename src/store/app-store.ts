@@ -1795,6 +1795,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     }
     if (!input.jobTitle.trim()) return { ok: false, error: "Job title is required." };
     if (!input.startDate) return { ok: false, error: "Start date is required." };
+    if (!input.dateOfBirth) return { ok: false, error: "Date of birth is required." };
     if (input.basicSalary < 0) return { ok: false, error: "Basic salary cannot be negative." };
     const employee: Employee = {
       ...input,
@@ -1820,6 +1821,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     if (!input.firstName.trim() || !input.lastName.trim()) {
       return { ok: false, error: "First name and last name are required." };
     }
+    if (!input.dateOfBirth) return { ok: false, error: "Date of birth is required." };
     const next = {
       ...snapshot(state),
       employees: (state.employees ?? []).map((employee) =>

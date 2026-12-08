@@ -414,8 +414,8 @@ const fr: Record<string, string> = {
     "Ce jour ne comptera plus au prochain calcul de paie.",
   "Leave entitlements, contribution rates and public holidays used by payslips. Defaults match MRA CSG/NSF/HRDC/PRGF guidance and the Workers' Rights Act 2019.":
     "Droits aux congés, taux de cotisation et jours fériés utilisés par les fiches. Les valeurs suivent la MRA et le Workers' Rights Act 2019.",
-  "Sales less purchases, operating expenses and depreciation. Switch period or audience and the statement recalculates.":
-    "Ventes moins achats, frais d'exploitation et amortissement. Changez la période ou le lecteur et l'état se recalcule.",
+  "Sales include VAT. VAT is taken out before profit, then purchases, operating expenses and depreciation. Switch period or audience and the statement recalculates.":
+    "Les ventes incluent la TVA. La TVA est retirée avant le résultat, puis les achats, les frais d'exploitation et l'amortissement. Changez la période ou le lecteur et l'état se recalcule.",
   "Choose who the report is for and a period. Cancelled tickets are excluded.":
     "Choisissez le lecteur et la période. Les tickets annulés sont exclus.",
   "Choose who the report is for and a period. Figures update immediately from live books.":
@@ -1002,8 +1002,8 @@ const mfe: Record<string, string> = {
     "Sa zour la pa pu kont ankor kan to refer bilten.",
   "Leave entitlements, contribution rates and public holidays used by payslips. Defaults match MRA CSG/NSF/HRDC/PRGF guidance and the Workers' Rights Act 2019.":
     "Drwa konze, to kotizasyon ek zour ferie ki bilten servi. Valer la swiv MRA ek Workers' Rights Act 2019.",
-  "Sales less purchases, operating expenses and depreciation. Switch period or audience and the statement recalculates.":
-    "Lavant mwens asa, depans ek depreseyasyon. Sanz periyod ou lekter ek eta la rekalkil.",
+  "Sales include VAT. VAT is taken out before profit, then purchases, operating expenses and depreciation. Switch period or audience and the statement recalculates.":
+    "Lavant inklir TVA. TVA tir avan profi, apre asa, depans ek depreseyasyon. Sanz periyod ou lekter ek eta la rekalkil.",
   "Choose who the report is for and a period. Cancelled tickets are excluded.":
     "Swazir pou kisannla ek ki periyod. Tiké anile pa kont.",
   "Choose who the report is for and a period. Figures update immediately from live books.":

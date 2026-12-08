@@ -19,18 +19,16 @@ export default function PnlReportPage() {
   const query = useReportQuery();
 
   const figures = useMemo(() => {
-    const sales =
-      orders
-        .filter((order) => order.status !== "cancelled" && inDateRange(order.createdAt, query.from, query.to))
-        .reduce((sum, order) => sum + orderTotal(order), 0) +
-      invoices
-        .filter(
-          (invoice) =>
-            invoice.status !== "draft" &&
-            invoice.status !== "void" &&
-            inDateRange(invoice.date, query.from, query.to)
-        )
-        .reduce((sum, invoice) => sum + invoiceTotals(invoice).net, 0);
+    const orderSales = orders
+      .filter((order) => order.status !== "cancelled" && inDateRange(order.createdAt, query.from, query.to))
+      .reduce((sum, order) => sum + orderTotal(order), 0);
+    const issued = invoices.filter(
+      (invoice) =>
+        invoice.status !== "draft" && invoice.status !== "void" && inDateRange(invoice.date, query.from, query.to)
+    );
+    const invoiceSales = issued.reduce((sum, invoice) => sum + invoiceTotals(invoice).gross, 0);
+    const vat = issued.reduce((sum, invoice) => sum + invoiceTotals(invoice).vat, 0);
+    const sales = orderSales + invoiceSales;
     const cogs = purchases
       .filter((purchase) => inDateRange(purchase.date, query.from, query.to))
       .reduce((sum, purchase) => sum + purchaseTotal(purchase), 0);
@@ -53,15 +51,17 @@ export default function PnlReportPage() {
           sum + entry.lines.filter((line) => wageIds.has(line.accountId)).reduce((lineSum, line) => lineSum + line.debit, 0),
         0
       );
-    const gross = sales - cogs;
+    const netSales = sales - vat;
+    const gross = netSales - cogs;
     const net = gross - opex - wages - depreciation;
-    return { sales, cogs, opex, wages, depreciation, gross, net };
+    return { sales, vat, netSales, cogs, opex, wages, depreciation, gross, net };
   }, [orders, invoices, purchases, expenses, journals, accounts, query.from, query.to]);
 
   const ownerView = query.audience === "owner";
-  const margin = percent(figures.net, figures.sales);
+  const margin = percent(figures.net, figures.netSales);
   const lines = [
     { label: ownerView ? "Sales" : "Food sales", amount: figures.sales, tone: "default" as const },
+    { label: "VAT", amount: -figures.vat, tone: "muted" as const },
     {
       label: ownerView ? "Food and supplies bought" : "Cost of goods (purchases)",
       amount: -figures.cogs,
@@ -81,7 +81,7 @@ export default function PnlReportPage() {
   return (
     <ReportShell
       title="Profit and loss"
-      description="Sales less purchases, operating expenses and depreciation. Switch period or audience and the statement recalculates."
+      description="Sales include VAT. VAT is taken out before profit, then purchases, operating expenses and depreciation. Switch period or audience and the statement recalculates."
       query={query}
     >
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
@@ -108,12 +108,12 @@ export default function PnlReportPage() {
           {figures.sales === 0
             ? "No sales in this period. Try This year to include the sample September tickets."
             : figures.net >= 0
-              ? `The restaurant kept ${formatMUR(figures.net)} from ${formatMUR(figures.sales)} of sales (${margin}% margin).`
-              : `The restaurant spent ${formatMUR(Math.abs(figures.net))} more than it took in. Sales were ${formatMUR(figures.sales)}.`}
+              ? `The restaurant kept ${formatMUR(figures.net)} from ${formatMUR(figures.netSales)} of sales after VAT (${margin}% margin).`
+              : `The restaurant spent ${formatMUR(Math.abs(figures.net))} more than it took in. Sales after VAT were ${formatMUR(figures.netSales)}.`}
         </p>
       ) : (
         <p className="mb-6 text-xs text-muted-foreground">
-          Net margin {margin}%. Purchases are treated as cost of goods. Depreciation is taken from posted asset charges.
+          Net margin {margin}% of sales after VAT. Sales include VAT, which is removed before profit. Purchases are treated as cost of goods. Depreciation is taken from posted asset charges.
         </p>
       )}
 

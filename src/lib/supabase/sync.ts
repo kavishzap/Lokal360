@@ -744,7 +744,7 @@ function employeeFrom(row: Row): Employee {
     edfReliefAnnual: num(row.edf_relief_annual),
     prgfEligible: Boolean(row.prgf_eligible),
     notes: text(row.notes),
-    portalPassword: "",
+    portalPassword: text(row.portal_password),
     createdAt: text(row.created_at),
     updatedAt: text(row.updated_at),
   };
@@ -1038,6 +1038,7 @@ async function saveAll(data: AppData) {
       edf_relief_annual: row.edfReliefAnnual,
       prgf_eligible: row.prgfEligible,
       notes: row.notes,
+      portal_password: row.portalPassword,
       created_at: row.createdAt,
       updated_at: row.updatedAt,
     }))

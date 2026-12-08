@@ -1,8 +1,9 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Eye, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -28,7 +29,7 @@ const schema = z.object({
   lastName: z.string().min(1, "Last name is required"),
   nid: z.string(),
   gender: z.enum(["female", "male", "other"]),
-  dateOfBirth: z.string(),
+  dateOfBirth: z.string().min(1, "Date of birth is required"),
   nationality: z.string(),
   address: z.string(),
   phone: z.string(),
@@ -89,6 +90,7 @@ const LIST_PATH = "/dashboard/payroll/employees";
 
 export function EmployeeForm({ employee }: { employee?: Employee | null }) {
   const router = useRouter();
+  const [showPassword, setShowPassword] = useState(false);
   const createEmployee = useAppStore((state) => state.createEmployee);
   const updateEmployee = useAppStore((state) => state.updateEmployee);
   const form = useForm<Values>({
@@ -98,6 +100,7 @@ export function EmployeeForm({ employee }: { employee?: Employee | null }) {
 
   useEffect(() => {
     form.reset(toValues(employee));
+    setShowPassword(false);
   }, [employee, form]);
 
   const onSubmit = (values: Values) => {
@@ -158,8 +161,8 @@ export function EmployeeForm({ employee }: { employee?: Employee | null }) {
             <Field label="NIC / NID">
               <Input {...form.register("nid")} placeholder="National identity number" />
             </Field>
-            <Field label="Date of birth">
-              <Input type="date" {...form.register("dateOfBirth")} />
+            <Field label="Date of birth" error={form.formState.errors.dateOfBirth?.message}>
+              <Input type="date" required {...form.register("dateOfBirth")} />
             </Field>
             <Field label="Gender">
               <Controller
@@ -306,7 +309,23 @@ export function EmployeeForm({ employee }: { employee?: Employee | null }) {
             />
           </label>
           <Field label="Staff password">
-            <Input type="text" autoComplete="off" {...form.register("portalPassword")} placeholder="Staff123!" />
+            <div className="relative">
+              <Input
+                type={showPassword ? "text" : "password"}
+                autoComplete="off"
+                className="pr-10"
+                {...form.register("portalPassword")}
+                placeholder="Staff123!"
+              />
+              <button
+                type="button"
+                className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                onClick={() => setShowPassword((value) => !value)}
+              >
+                {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              </button>
+            </div>
             <p className="text-xs text-muted-foreground">
               Used with the work email on the login page. Leave it blank to keep this person off the staff sign-in.
             </p>
