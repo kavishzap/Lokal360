@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { IdCard, List, Pencil, Trash2, Users } from "lucide-react";
+import { IdCard, List, Pencil, Printer, Trash2, Users } from "lucide-react";
 import { toast } from "sonner";
+import { EmployeeCardSheet } from "@/components/payroll/employee-card-print";
 import { EmployeeQrCard } from "@/components/payroll/employee-qr-card";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { DataTable, type DataTableColumn } from "@/components/shared/data-table";
@@ -31,12 +32,14 @@ export default function EmployeesPage() {
   const router = useRouter();
   const { t } = useTranslate();
   const employees = useAppStore((state) => state.employees);
-  const companyName = useAppStore((state) => state.company?.name) || "B42 Bistro";
+  const company = useAppStore((state) => state.company);
+  const companyName = company?.name || "B42 Bistro";
   const deleteEmployee = useAppStore((state) => state.deleteEmployee);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<string | null>("all");
   const [view, setView] = useState<"list" | "cards">("list");
   const [deleting, setDeleting] = useState<Employee | null>(null);
+  const [printing, setPrinting] = useState<Employee[] | null>(null);
 
   useCreateRequest("employee", () => {
     router.push("/dashboard/payroll/employees/new");
@@ -141,6 +144,17 @@ export default function EmployeesPage() {
             {t("Cards")}
           </Button>
         </div>
+        {view === "cards" ? (
+          <Button
+            variant="outline"
+            className="h-9 px-3"
+            disabled={filtered.length === 0}
+            onClick={() => setPrinting(filtered)}
+          >
+            <Printer />
+            {t("Print cards")}
+          </Button>
+        ) : null}
       </PageHeader>
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
@@ -172,14 +186,33 @@ export default function EmployeesPage() {
           onAction={() => router.push("/dashboard/payroll/employees/new")}
         />
       ) : view === "cards" ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((employee) => (
-            <EmployeeQrCard key={employee.id} employee={employee} companyName={companyName} />
-          ))}
+        <div>
+          <p className="mb-4 text-sm text-muted-foreground">
+            {t("Prints at 85 × 55 mm, the standard business card. The front has the name, title and QR code. The back is the company logo.")}
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {filtered.map((employee) => (
+              <EmployeeQrCard
+                key={employee.id}
+                employee={employee}
+                companyName={companyName}
+                onPrint={() => setPrinting([employee])}
+              />
+            ))}
+          </div>
         </div>
       ) : (
         <DataTable data={filtered} columns={columns} rowKey={(employee) => employee.id} />
       )}
+
+      {printing ? (
+        <EmployeeCardSheet
+          employees={printing}
+          companyName={companyName}
+          logo={company?.logo ?? null}
+          onDone={() => setPrinting(null)}
+        />
+      ) : null}
 
       <ConfirmDialog
         open={Boolean(deleting)}

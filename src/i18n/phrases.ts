@@ -122,6 +122,10 @@ const fr: Record<string, string> = {
   "Add employee": "Ajouter un employé",
   List: "Liste",
   Cards: "Cartes",
+  "Print cards": "Imprimer les cartes",
+  "Print card": "Imprimer la carte",
+  "Prints at 85 × 55 mm, the standard business card. The front has the name, title and QR code. The back is the company logo.":
+    "Impression au format 85 × 55 mm, la carte de visite standard. Le recto porte le nom, le titre et le code QR. Le verso est le logo.",
   "Employee id": "Identifiant employé",
   "Edit employee": "Modifier l'employé",
   Leave: "Congés",
@@ -404,8 +408,12 @@ const fr: Record<string, string> = {
   "Download the return and mark it filed": "Téléchargez la déclaration et marquez-la comme faite",
   "Send the statutory amounts from the bank": "Versez les montants légaux depuis la banque",
   Saved: "Enregistré",
-  "Daily clocking, absences, overtime and public-holiday hours. Payslips use this register for the month.":
-    "Pointage, absences, heures supplémentaires et jours fériés. Les fiches de paie utilisent ce registre.",
+  "Each employee day stores a clock in and a clock out. Payslips use this register for the month.":
+    "Chaque jour d'un employé enregistre une arrivée et un départ. Les fiches de paie utilisent ce registre.",
+  "Clock in": "Arrivée",
+  "Clock out": "Départ",
+  "A present day needs a clock in and a clock out. Hours worked follow those times.":
+    "Un jour présent exige une arrivée et un départ. Les heures suivent ces heures.",
   "Records this month": "Lignes ce mois",
   "Present marks": "Présences",
   "Overtime hours": "Heures supplémentaires",
@@ -714,6 +722,10 @@ const mfe: Record<string, string> = {
   "Add employee": "Azout anplwaye",
   List: "Lis",
   Cards: "Kart",
+  "Print cards": "Prim bann kart",
+  "Print card": "Prim kart",
+  "Prints at 85 × 55 mm, the standard business card. The front has the name, title and QR code. The back is the company logo.":
+    "Prim dan format 85 × 55 mm, kart vizit standar. Devan ena nom, tit ek kod QR. Deryer se logo konpani.",
   "Employee id": "Id anplwaye",
   "Edit employee": "Sanz anplwaye",
   Leave: "Konze",
@@ -995,8 +1007,12 @@ const mfe: Record<string, string> = {
   "Download the return and mark it filed": "Telezarz deklarasyon ek mark li fer",
   "Send the statutory amounts from the bank": "Vwayaz montan legal depi labank",
   Saved: "Anrezistre",
-  "Daily clocking, absences, overtime and public-holiday hours. Payslips use this register for the month.":
-    "Pwentaz, absans, overlime ek zer zour ferie. Bilten lapey servi sa rezist la.",
+  "Each employee day stores a clock in and a clock out. Payslips use this register for the month.":
+    "Sak zour enn anplwaye anrezistre lerer rantre ek lerer sorti. Bilten lapey servi sa rezist la.",
+  "Clock in": "Lerer rantre",
+  "Clock out": "Lerer sorti",
+  "A present day needs a clock in and a clock out. Hours worked follow those times.":
+    "Enn zour prezan bizin enn lerer rantre ek enn lerer sorti. Bann zer swiv sa de ler la.",
   "Records this month": "Liy sa mwa",
   "Present marks": "Prezans",
   "Overtime hours": "Zer overlime",

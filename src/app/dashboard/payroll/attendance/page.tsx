@@ -67,7 +67,6 @@ export default function AttendancePage() {
   }, [attendance, from, to, employeeId]);
 
   const present = monthRows.filter((row) => row.status === "present").length;
-  const overtime = monthRows.reduce((sum, row) => sum + row.overtimeHours, 0);
 
   const openDay = (date: string) => {
     const existing = attendance.find((row) => row.employeeId === selected?.id && row.date === date);
@@ -122,9 +121,9 @@ export default function AttendancePage() {
       header: "Status",
       cell: (row) => ATTENDANCE_STATUSES.find((option) => option.value === row.status)?.label ?? row.status,
     },
+    { header: "Clock in", cell: (row) => row.clockIn || "—" },
+    { header: "Clock out", cell: (row) => row.clockOut || "—" },
     { header: "Hours", cell: (row) => row.hoursWorked },
-    { header: "OT", cell: (row) => row.overtimeHours },
-    { header: "PH hours", cell: (row) => row.publicHolidayHours },
     {
       header: "Actions",
       className: "text-right",
@@ -152,7 +151,7 @@ export default function AttendancePage() {
     <div>
       <PageHeader
         title="Attendance"
-        description="Daily clocking, absences, overtime and public-holiday hours. Payslips use this register for the month."
+        description="Each employee day stores a clock in and a clock out. Payslips use this register for the month."
         actionLabel="Add attendance"
         onAction={() => {
           setPreset(!employeeId || employeeId === "all" ? null : { employeeId });
@@ -164,10 +163,9 @@ export default function AttendancePage() {
         </Button>
       </PageHeader>
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+      <div className="mb-6 grid gap-4 sm:grid-cols-2">
         <StatCard title="Records this month" value={monthRows.length} icon={Clock} />
         <StatCard title="Present marks" value={present} icon={Clock} tone="green" />
-        <StatCard title="Overtime hours" value={overtime} icon={Clock} tone="amber" />
       </div>
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
@@ -215,13 +213,15 @@ export default function AttendancePage() {
                 >
                   <span className="text-xs font-semibold">{date.slice(-2)}</span>
                   <span className="truncate text-[10px]">
-                    {record
-                      ? ATTENDANCE_STATUSES.find((option) => option.value === record.status)?.label
-                      : holiday
-                        ? holiday.name
-                        : isWorkingDay(date, selected.workDaysPerWeek, holidays)
-                          ? "—"
-                          : "Off"}
+                    {record?.clockIn && record.clockOut
+                      ? `${record.clockIn}–${record.clockOut}`
+                      : record
+                        ? ATTENDANCE_STATUSES.find((option) => option.value === record.status)?.label
+                        : holiday
+                          ? holiday.name
+                          : isWorkingDay(date, selected.workDaysPerWeek, holidays)
+                            ? "—"
+                            : "Off"}
                   </span>
                 </button>
               );

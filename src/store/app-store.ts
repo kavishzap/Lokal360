@@ -12,7 +12,7 @@ import {
 } from "@/lib/accounting";
 import { pendingDepreciation } from "@/lib/assets";
 import { defaultCompany } from "@/lib/company";
-import { buildPayslip, defaultPayrollPolicy, employeeName, leaveDaysInRange, payrollTotals, periodBounds } from "@/lib/payroll";
+import { buildPayslip, defaultPayrollPolicy, employeeName, hoursBetween, leaveDaysInRange, payrollTotals, periodBounds } from "@/lib/payroll";
 import { phoneDigits, phoneKey } from "@/lib/customers";
 import { createId, nowIso } from "@/lib/format";
 import { nextOrderNumber } from "@/lib/orders";
@@ -1906,6 +1906,9 @@ export const useAppStore = create<AppState>((set, get) => ({
   upsertAttendance: (input) => {
     const state = get();
     if (!input.employeeId || !input.date) return { ok: false, error: "Employee and date are required." };
+    if (input.status === "present" && (!input.clockIn || !input.clockOut)) {
+      return { ok: false, error: "Clock in and clock out are required when the employee is present." };
+    }
     const existing = (state.attendance ?? []).find(
       (row) => row.employeeId === input.employeeId && row.date === input.date
     );
@@ -1916,7 +1919,10 @@ export const useAppStore = create<AppState>((set, get) => ({
       status: input.status,
       clockIn: input.clockIn,
       clockOut: input.clockOut,
-      hoursWorked: input.hoursWorked,
+      hoursWorked:
+        input.status === "present" && input.clockIn && input.clockOut
+          ? hoursBetween(input.clockIn, input.clockOut)
+          : input.hoursWorked,
       overtimeHours: input.overtimeHours,
       publicHolidayHours: input.publicHolidayHours,
       notes: input.notes.trim(),

@@ -16,7 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { ATTENDANCE_STATUSES, employeeName } from "@/lib/payroll";
+import { ATTENDANCE_STATUSES, employeeName, hoursBetween } from "@/lib/payroll";
 import { useAppStore } from "@/store/app-store";
 import type { AttendanceRecord } from "@/types";
 
@@ -27,9 +27,15 @@ const schema = z.object({
   clockIn: z.string(),
   clockOut: z.string(),
   hoursWorked: z.number().min(0),
-  overtimeHours: z.number().min(0),
-  publicHolidayHours: z.number().min(0),
   notes: z.string(),
+}).superRefine((values, ctx) => {
+  if (values.status !== "present") return;
+  if (!values.clockIn) {
+    ctx.addIssue({ code: "custom", path: ["clockIn"], message: "Clock in is required" });
+  }
+  if (!values.clockOut) {
+    ctx.addIssue({ code: "custom", path: ["clockOut"], message: "Clock out is required" });
+  }
 });
 
 type Values = z.infer<typeof schema>;
@@ -54,8 +60,6 @@ export function AttendanceForm({
       clockIn: "08:00",
       clockOut: "16:00",
       hoursWorked: 8,
-      overtimeHours: 0,
-      publicHolidayHours: 0,
       notes: "",
     },
   });
@@ -69,14 +73,29 @@ export function AttendanceForm({
       clockIn: preset?.clockIn ?? "08:00",
       clockOut: preset?.clockOut ?? "16:00",
       hoursWorked: preset?.hoursWorked ?? 8,
-      overtimeHours: preset?.overtimeHours ?? 0,
-      publicHolidayHours: preset?.publicHolidayHours ?? 0,
       notes: preset?.notes ?? "",
     });
   }, [open, preset, employees, form]);
 
+  const status = form.watch("status");
+  const clockIn = form.watch("clockIn");
+  const clockOut = form.watch("clockOut");
+
+  useEffect(() => {
+    if (status !== "present" || !clockIn || !clockOut) return;
+    form.setValue("hoursWorked", hoursBetween(clockIn, clockOut));
+  }, [status, clockIn, clockOut, form]);
+
   const onSubmit = (values: Values) => {
-    const result = upsertAttendance(values);
+    const result = upsertAttendance({
+      ...values,
+      hoursWorked:
+        values.status === "present" && values.clockIn && values.clockOut
+          ? hoursBetween(values.clockIn, values.clockOut)
+          : values.hoursWorked,
+      overtimeHours: preset?.overtimeHours ?? 0,
+      publicHolidayHours: preset?.publicHolidayHours ?? 0,
+    });
     if (!result.ok) {
       toast.error(result.error);
       return;
@@ -90,7 +109,7 @@ export function AttendanceForm({
       open={open}
       onOpenChange={onOpenChange}
       title="Attendance"
-      description="Clock times, overtime and public-holiday hours feed the monthly payslip."
+      description="A present day needs a clock in and a clock out. Hours worked follow those times."
     >
       <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
         <Field label="Employee" error={form.formState.errors.employeeId?.message}>
@@ -137,25 +156,14 @@ export function AttendanceForm({
               )}
             />
           </Field>
-          <Field label="Clock in">
-            <Input type="time" {...form.register("clockIn")} />
+          <Field label="Clock in" error={form.formState.errors.clockIn?.message}>
+            <Input type="time" required={status === "present"} {...form.register("clockIn")} />
           </Field>
-          <Field label="Clock out">
-            <Input type="time" {...form.register("clockOut")} />
+          <Field label="Clock out" error={form.formState.errors.clockOut?.message}>
+            <Input type="time" required={status === "present"} {...form.register("clockOut")} />
           </Field>
           <Field label="Hours worked">
             <Input type="number" min={0} step={0.25} {...form.register("hoursWorked", { valueAsNumber: true })} />
-          </Field>
-          <Field label="Overtime hours (1.5x)">
-            <Input type="number" min={0} step={0.25} {...form.register("overtimeHours", { valueAsNumber: true })} />
-          </Field>
-          <Field label="Public holiday hours (2x)">
-            <Input
-              type="number"
-              min={0}
-              step={0.25}
-              {...form.register("publicHolidayHours", { valueAsNumber: true })}
-            />
           </Field>
         </div>
         <Field label="Notes">

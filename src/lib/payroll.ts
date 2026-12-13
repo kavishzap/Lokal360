@@ -264,6 +264,15 @@ export function monthDays(period: string) {
   }).map((day) => format(day, "yyyy-MM-dd"));
 }
 
+export function hoursBetween(clockIn: string, clockOut: string) {
+  const start = clockIn.slice(0, 5).split(":").map(Number);
+  const end = clockOut.slice(0, 5).split(":").map(Number);
+  if (start.length < 2 || end.length < 2 || start.some(Number.isNaN) || end.some(Number.isNaN)) return 0;
+  let minutes = end[0] * 60 + end[1] - (start[0] * 60 + start[1]);
+  if (minutes < 0) minutes += 24 * 60;
+  return Number((minutes / 60).toFixed(2));
+}
+
 export function isWorkingDay(date: string, workDaysPerWeek: 5 | 6, holidays: PublicHoliday[]) {
   const day = parseISO(`${date}T12:00:00`).getDay();
   if (holidays.some((holiday) => holiday.date === date)) return false;

@@ -1,7 +1,9 @@
 "use client";
 
+import { Printer } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { StatusBadge } from "@/components/shared/status-badge";
+import { Button } from "@/components/ui/button";
 import { useTranslate } from "@/i18n/use-translate";
 import { employeeName, JOB_TYPES } from "@/lib/payroll";
 import type { Employee } from "@/types";
@@ -9,9 +11,11 @@ import type { Employee } from "@/types";
 export function EmployeeQrCard({
   employee,
   companyName,
+  onPrint,
 }: {
   employee: Employee;
   companyName: string;
+  onPrint: () => void;
 }) {
   const { t } = useTranslate();
   const role = JOB_TYPES.find((row) => row.value === employee.jobType)?.label;
@@ -43,6 +47,10 @@ export function EmployeeQrCard({
         {t("Employee id")}
         <span className="mt-0.5 block font-mono">{employee.id}</span>
       </p>
+      <Button type="button" variant="outline" className="mt-4 h-8" onClick={onPrint}>
+        <Printer />
+        {t("Print card")}
+      </Button>
     </article>
   );
 }
