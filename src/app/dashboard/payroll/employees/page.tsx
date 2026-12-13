@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Pencil, Trash2, Users } from "lucide-react";
+import { IdCard, List, Pencil, Trash2, Users } from "lucide-react";
 import { toast } from "sonner";
+import { EmployeeQrCard } from "@/components/payroll/employee-qr-card";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { DataTable, type DataTableColumn } from "@/components/shared/data-table";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -20,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useCreateRequest } from "@/hooks/use-create-request";
+import { useTranslate } from "@/i18n/use-translate";
 import { formatDate, formatMUR } from "@/lib/format";
 import { employeeName, JOB_TYPES } from "@/lib/payroll";
 import { useAppStore } from "@/store/app-store";
@@ -27,10 +29,13 @@ import type { Employee } from "@/types";
 
 export default function EmployeesPage() {
   const router = useRouter();
+  const { t } = useTranslate();
   const employees = useAppStore((state) => state.employees);
+  const companyName = useAppStore((state) => state.company?.name) || "B42 Bistro";
   const deleteEmployee = useAppStore((state) => state.deleteEmployee);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<string | null>("all");
+  const [view, setView] = useState<"list" | "cards">("list");
   const [deleting, setDeleting] = useState<Employee | null>(null);
 
   useCreateRequest("employee", () => {
@@ -48,7 +53,7 @@ export default function EmployeesPage() {
           status == null ||
           (status === "active" && employee.isActive) ||
           (status === "inactive" && !employee.isActive);
-        return matchesQuery && matchesStatus;
+        return matchesQuery && matchesStatus && Boolean(employee.id);
       });
   }, [employees, query, status]);
 
@@ -115,7 +120,28 @@ export default function EmployeesPage() {
         description="Personal details, job type, start date and pay-role settings for Mauritian CSG, NSF, PRGF and PAYE."
         actionLabel="Add employee"
         onAction={() => router.push("/dashboard/payroll/employees/new")}
-      />
+      >
+        <div className="flex rounded-lg border bg-card p-0.5">
+          <Button
+            variant={view === "list" ? "secondary" : "ghost"}
+            className="h-9 px-3"
+            aria-pressed={view === "list"}
+            onClick={() => setView("list")}
+          >
+            <List />
+            {t("List")}
+          </Button>
+          <Button
+            variant={view === "cards" ? "secondary" : "ghost"}
+            className="h-9 px-3"
+            aria-pressed={view === "cards"}
+            onClick={() => setView("cards")}
+          >
+            <IdCard />
+            {t("Cards")}
+          </Button>
+        </div>
+      </PageHeader>
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <StatCard title="On payroll" value={employees.filter((row) => row.isActive).length} icon={Users} />
@@ -137,20 +163,23 @@ export default function EmployeesPage() {
         </Select>
       </div>
 
-      <DataTable
-        data={filtered}
-        columns={columns}
-        rowKey={(employee) => employee.id}
-        empty={
-          <EmptyState
-            icon={Users}
-            title="No employees"
-            description="Add the first team member to start leave, attendance and payslips."
-            actionLabel="Add employee"
-            onAction={() => router.push("/dashboard/payroll/employees/new")}
-          />
-        }
-      />
+      {filtered.length === 0 ? (
+        <EmptyState
+          icon={Users}
+          title="No employees"
+          description="Add the first team member to start leave, attendance and payslips."
+          actionLabel="Add employee"
+          onAction={() => router.push("/dashboard/payroll/employees/new")}
+        />
+      ) : view === "cards" ? (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((employee) => (
+            <EmployeeQrCard key={employee.id} employee={employee} companyName={companyName} />
+          ))}
+        </div>
+      ) : (
+        <DataTable data={filtered} columns={columns} rowKey={(employee) => employee.id} />
+      )}
 
       <ConfirmDialog
         open={Boolean(deleting)}
