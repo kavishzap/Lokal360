@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { ReportShell } from "@/components/reports/report-shell";
 import { useReportQuery } from "@/hooks/use-report-query";
 import { formatDate, formatMUR } from "@/lib/format";
-import { orderTotal } from "@/lib/orders";
+import { orderItemCount, orderTotal, soldItems } from "@/lib/orders";
 import { inDateRange, percent } from "@/lib/reports";
 import { useAppStore } from "@/store/app-store";
 
@@ -26,7 +26,7 @@ export default function SalesReportPage() {
   const byCategory = useMemo(() => {
     const map = new Map<string, { qty: number; amount: number }>();
     for (const order of rows) {
-      for (const item of order.items) {
+      for (const item of soldItems(order.items)) {
         const current = map.get(item.categoryId) ?? { qty: 0, amount: 0 };
         current.qty += item.quantity;
         current.amount += item.quantity * item.unitPrice;
@@ -43,7 +43,7 @@ export default function SalesReportPage() {
 
   const covers = rows.length;
   const itemsSold = rows.reduce(
-    (sum, order) => sum + order.items.reduce((itemSum, item) => itemSum + item.quantity, 0),
+    (sum, order) => sum + orderItemCount(order),
     0
   );
   const total = rows.reduce((sum, order) => sum + orderTotal(order), 0);

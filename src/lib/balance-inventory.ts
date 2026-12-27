@@ -6,6 +6,7 @@ import type {
   Order,
   OrderStatus,
 } from "@/types";
+import { isCancelledOrderItem } from "@/lib/orders";
 
 export type BalanceStatus = "balanced" | "unrecorded" | "over_recorded" | "shortage";
 
@@ -78,6 +79,7 @@ export function runInventoryBalance(input: {
   for (const order of input.orders) {
     if (!COUNTED_STATUSES.includes(order.status)) continue;
     for (const line of order.items) {
+      if (isCancelledOrderItem(line)) continue;
       const menuItem = menuById.get(line.menuItemId);
       if (!menuItem) continue;
       for (const recipe of menuItem.ingredients) {

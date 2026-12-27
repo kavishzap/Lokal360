@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ClipboardList, Pencil, Trash2 } from "lucide-react";
+import { ClipboardList, Eye, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { DataTable, type DataTableColumn } from "@/components/shared/data-table";
@@ -10,6 +10,7 @@ import { OrderStatusBadge } from "@/components/shared/order-status-badge";
 import { PageHeader } from "@/components/shared/page-header";
 import { SearchInput } from "@/components/shared/search-input";
 import { OrderForm } from "@/components/orders/order-form";
+import { OrderView } from "@/components/orders/order-view";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -20,7 +21,7 @@ import {
 } from "@/components/ui/select";
 import { useCreateRequest } from "@/hooks/use-create-request";
 import { formatDateTime, formatMUR } from "@/lib/format";
-import { ORDER_STATUSES, orderTotal } from "@/lib/orders";
+import { ORDER_STATUSES, orderItemCount, orderPayment, orderTotal } from "@/lib/orders";
 import { useAppStore } from "@/store/app-store";
 import type { Order } from "@/types";
 
@@ -36,11 +37,10 @@ export default function OrdersPage() {
   const [categoryId, setCategoryId] = useState<string | null>("all");
   const [status, setStatus] = useState<string | null>("all");
   const [open, setOpen] = useState(false);
-  const [editing, setEditing] = useState<Order | null>(null);
+  const [viewing, setViewing] = useState<Order | null>(null);
   const [deleting, setDeleting] = useState<Order | null>(null);
 
   useCreateRequest("order", () => {
-    setEditing(null);
     setOpen(true);
   });
 
@@ -103,7 +103,7 @@ export default function OrdersPage() {
       header: "Items",
       cell: (order) => (
         <div>
-          <p>{order.items.reduce((sum, item) => sum + item.quantity, 0)} items</p>
+          <p>{orderItemCount(order)} items</p>
           <p className="max-w-xs truncate text-xs text-muted-foreground">
             {order.items
               .map((item) => {
@@ -120,6 +120,13 @@ export default function OrdersPage() {
       cell: (order) => <span className="font-medium">{formatMUR(orderTotal(order))}</span>,
     },
     {
+      header: "Payment",
+      cell: (order) => {
+        const payment = orderPayment(order.notes);
+        return payment.recorded ? <span className="capitalize">{payment.method || "Recorded"}</span> : "—";
+      },
+    },
+    {
       header: "Status",
       cell: (order) => <OrderStatusBadge status={order.status} />,
     },
@@ -132,15 +139,8 @@ export default function OrdersPage() {
       className: "text-right",
       cell: (order) => (
         <div className="flex justify-end gap-1">
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            onClick={() => {
-              setEditing(order);
-              setOpen(true);
-            }}
-          >
-            <Pencil />
+          <Button variant="ghost" size="icon-sm" aria-label={`View ${order.orderNumber}`} onClick={() => setViewing(order)}>
+            <Eye />
           </Button>
           <Button variant="ghost" size="icon-sm" onClick={() => setDeleting(order)}>
             <Trash2 />
@@ -156,10 +156,7 @@ export default function OrdersPage() {
         title="Orders"
         description="Create table orders using restaurant zones, tables, menu categories and menu items."
         actionLabel="Add order"
-        onAction={() => {
-          setEditing(null);
-          setOpen(true);
-        }}
+        onAction={() => setOpen(true)}
       />
       <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         <SearchInput value={query} onChange={setQuery} placeholder="Search orders..." />
@@ -232,20 +229,19 @@ export default function OrdersPage() {
             title="No orders found"
             description="Create an order by choosing a zone, table and menu items."
             actionLabel="Add order"
-            onAction={() => {
-              setEditing(null);
-              setOpen(true);
-            }}
+            onAction={() => setOpen(true)}
           />
         }
       />
-      <OrderForm
-        open={open}
+      <OrderForm open={open} onOpenChange={setOpen} />
+      <OrderView
+        order={viewing}
+        zones={zones}
+        tables={tables}
+        categories={categories}
         onOpenChange={(next) => {
-          setOpen(next);
-          if (!next) setEditing(null);
+          if (!next) setViewing(null);
         }}
-        order={editing}
       />
       <ConfirmDialog
         open={Boolean(deleting)}

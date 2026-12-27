@@ -1,5 +1,5 @@
 import { addDays, format, getDay, parseISO } from "date-fns";
-import { orderTotal } from "@/lib/orders";
+import { isCancelledOrderItem, orderTotal } from "@/lib/orders";
 import type { Ingredient, InventoryItem, MeasurementUnit, MenuItem, Order } from "@/types";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -138,6 +138,7 @@ export function whatSells(orders: Order[], today = new Date()): WhatSells {
     const onWeekday = getDay(date) === weekday;
     if (onWeekday) sameDates.add(key);
     for (const item of order.items) {
+      if (isCancelledOrderItem(item)) continue;
       totals.set(item.name, (totals.get(item.name) ?? 0) + item.quantity);
       if (onWeekday) sameDay.set(item.name, (sameDay.get(item.name) ?? 0) + item.quantity);
     }
@@ -199,6 +200,7 @@ export function storeroomWatch(
     if (!date) continue;
     serviceDays.add(format(date, "yyyy-MM-dd"));
     for (const line of order.items) {
+      if (isCancelledOrderItem(line)) continue;
       const menu = menuById.get(line.menuItemId);
       if (!menu) continue;
       for (const part of menu.ingredients) {
